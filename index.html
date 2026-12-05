@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="description" content="Zunzún - Tu plataforma cubana. Conecta, comparte y crece." />
+  <meta name="theme-color" content="#6a1b9a" />
+  <title>Zunzún | Tu plataforma cubana</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --violeta-900: #2a0845;
+      --violeta-800: #3d0a5c;
+      --violeta-700: #4a148c;
+      --violeta-600: #6a1b9a;
+      --violeta-500: #7b1fa2;
+      --violeta-400: #9c27b0;
+      --violeta-300: #ba68c8;
+      --violeta-200: #ce93d8;
+      --violeta-100: #e1bee7;
+      --violeta-50:  #f3e5f5;
+      --blanco: #ffffff;
+      --gris-texto: #4a4a4a;
+      --fondo-general: var(--violeta-50);
+      --texto-general: var(--gris-texto);
+      --sombra: 0 4px 20px rgba(106, 27, 154, 0.15);
+      --sombra-fuerte: 0 10px 40px rgba(106, 27, 154, 0.3);
+      --radio: 14px;
+      --transicion: all 0.3s ease;
+      --bg-card: #ffffff;
+      --color-exito: #4caf50;
+      --color-peligro: #f44336;
+    }
+
+    body.dark-mode {
+      --fondo-general: #12061f;
+      --texto-general: #e1bee7;
+      --bg-card: #1e0a2d;
+      --violeta-50: #2a0845;
+      --violeta-100: #3d0a5c;
+      --violeta-800: #e1bee7;
+      --violeta-700: #ce93d8;
+      --gris-texto: #d1c4e9;
+      --blanco: #1e0a2d;
+      --sombra: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--texto-general);
+      background-color: var(--fondo-general);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100%;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== PARTÍCULAS DE FONDO ===== */
+    .particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--violeta-400);
+      opacity: 0.4;
+      animation: floatParticle 15s infinite linear;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(106, 27, 154, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--sombra);
+      width: 100%;
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 0.6rem 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+      width: 100%;
+    }
+    .logo { display: flex; align-items: center; gap: 0.6rem; color: #fff; font-weight: 700; font-size: 1.3rem; }
+    .logo img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; background: #fff; padding: 2px; box-shadow: 0 0 0 2px var(--violeta-300); }
+    .logo small { font-size: 0.65rem; font-weight: 400; color: var(--violeta-200); display: block; }
+    
+    nav ul { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--violeta-100); font-weight: 500; transition: var(--transicion); position: relative; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
+    nav a:hover { color: #fff; }
+    .btn-nav { background: #fff; color: var(--violeta-700); padding: 0.45rem 1rem; border-radius: 30px; font-weight: 600; font-size: 0.8rem; }
+    .btn-nav:hover { background: var(--violeta-200); color: var(--violeta-900); }
+
+    .nav-tools { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 0.75rem; flex-wrap: wrap; }
+    .nav-tools span { display: flex; align-items: center; gap: 4px; }
+    .btn-tool {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      padding: 4px 8px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px;
+      transition: var(--transicion); font-size: 0.7rem;
+    }
+    .btn-tool:hover { background: rgba(255,255,255,0.3); }
+    .lang-select { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 3px; cursor: pointer; font-size: 0.7rem; }
+    .lang-select option { color: #000; }
+
+    .btn-tool .icon-sun, .btn-tool .icon-moon { display: flex; align-items: center; justify-content: center; }
+    .btn-tool .icon-sun i, .btn-tool .icon-moon i { width: 14px; height: 14px; }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .status-dot.online { background: var(--color-exito); box-shadow: 0 0 6px var(--color-exito); }
+    .status-dot.offline { background: var(--color-peligro); box-shadow: 0 0 6px var(--color-peligro); }
+
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-input {
+      padding: 4px 8px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1); color: #fff; font-size: 0.75rem; width: 80px;
+      transition: var(--transicion);
+    }
+    .search-input::placeholder { color: var(--violeta-200); }
+    .search-input:focus { outline: none; border-color: var(--violeta-300); background: rgba(255,255,255,0.2); width: 120px; }
+    .search-results {
+      position: absolute; top: 100%; right: 0; background: var(--bg-card); color: var(--texto-general);
+      border-radius: 8px; box-shadow: var(--sombra-fuerte); width: 200px; max-height: 200px; overflow-y: auto;
+      display: none; z-index: 1001; margin-top: 8px; border: 1px solid var(--violeta-200);
+    }
+    .search-results.active { display: block; }
+    .search-results a { display: block; padding: 6px 10px; border-bottom: 1px solid var(--violeta-100); color: var(--texto-general); font-size: 0.8rem; }
+    .search-results a:hover { background: var(--violeta-50); }
+
+    .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    .user-panel {
+      position: fixed; top: 0; right: -300px; width: 280px; height: 100vh;
+      background: var(--bg-card); color: var(--texto-general); z-index: 2000;
+      box-shadow: -5px 0 30px rgba(0,0,0,0.2); transition: right 0.3s ease;
+      padding: 1.5rem; overflow-y: auto;
+    }
+    .user-panel.open { right: 0; }
+    .user-panel h3 { color: var(--violeta-800); margin-bottom: 1rem; font-size: 1rem; }
+    .user-panel .close-panel { position: absolute; top: 0.8rem; right: 0.8rem; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--violeta-600); }
+    .user-panel input { width: 100%; padding: 0.6rem; margin-bottom: 0.8rem; border: 1px solid var(--violeta-200); border-radius: 6px; background: var(--fondo-general); color: var(--texto-general); font-size: 0.85rem; }
+    .user-panel button { width: 100%; padding: 0.6rem; background: var(--violeta-600); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .user-panel button:hover { background: var(--violeta-700); }
+
+    /* ===== HERO ===== */
+    .hero { position: relative; height: 70vh; min-height: 400px; overflow: hidden; color: #fff; background: #2a0845; width: 100%; }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(225,190,231,0.15) 0%, transparent 50%);
+      clip-path: polygon(0 0, 40% 0, 15% 100%, 0 100%); z-index: 0; pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 100%;
+      background: linear-gradient(225deg, rgba(225,190,231,0.15) 0%, transparent 50%);
+      clip-path: polygon(60% 0, 100% 0, 100% 100%, 85% 100%); z-index: 0; pointer-events: none;
+    }
+
+    .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; z-index: 1; }
+    .slide.active { opacity: 1; z-index: 2; }
+    .slide-1 { background: linear-gradient(135deg, #2a0845, #6a1b9a); }
+    .slide-2 { background: linear-gradient(135deg, #4a148c, #9c27b0); }
+    .slide-3 { background: linear-gradient(135deg, #6a1b9a, #ba68c8); }
+    .slide-4 { background: linear-gradient(135deg, #3d0a5c, #7b1fa2); }
+    .slide-5 { background: linear-gradient(135deg, #2a0845, #9c27b0); }
+    
+    .slide::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.15) 0%, transparent 60%); z-index: -1; }
+
+    .slide-content { max-width: 100%; z-index: 3; }
+    .slide-content img { width: 70px; height: 70px; margin: 0 auto 1rem; border-radius: 16px; background: #fff; padding: 4px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    .slide-content h1 { font-size: clamp(1.5rem, 5vw, 2.5rem); margin-bottom: 0.3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .slide-content .url { font-size: 0.8rem; color: var(--violeta-200); margin-bottom: 0.8rem; }
+    .slide-content p { font-size: clamp(0.85rem, 2vw, 1rem); color: var(--violeta-100); margin-bottom: 1.2rem; }
+    .hero-botones { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 0.6rem 1.2rem; border-radius: 25px; font-weight: 600; transition: var(--transicion); display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+    .btn-primary { background: #fff; color: var(--violeta-700); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--violeta-100); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid var(--violeta-200); }
+    .btn-outline:hover { background: var(--violeta-200); color: var(--violeta-900); }
+    
+    .slider-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 10; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: var(--transicion); }
+    .dot.active { background: #fff; transform: scale(1.2); }
+
+    /* ===== SECCIONES GENERALES ===== */
+    section { padding: 2rem 1rem; position: relative; z-index: 1; width: 100%; }
+    .container { max-width: 1100px; margin: 0 auto; width: 100%; }
+    .titulo-seccion { text-align: center; margin-bottom: 2rem; }
+    .titulo-seccion h2 { font-size: clamp(1.3rem, 3.5vw, 2rem); color: var(--violeta-800); margin-bottom: 0.4rem; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .titulo-seccion p { color: var(--violeta-500); font-size: 0.9rem; }
+    .titulo-seccion .linea { width: 60px; height: 3px; background: linear-gradient(90deg, var(--violeta-400), var(--violeta-600)); border-radius: 3px; margin: 0.8rem auto 0; }
+
+    /* ===== SOBRE NOSOTROS ===== */
+    .sobre { background: var(--bg-card); }
+    .sobre-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; }
+    .sobre-texto h2 { color: var(--violeta-800); font-size: clamp(1.3rem, 3vw, 1.8rem); margin-bottom: 0.8rem; }
+    .sobre-texto p { margin-bottom: 0.8rem; color: var(--gris-texto); font-size: 0.85rem; }
+    .sobre-texto ul { margin-top: 1rem; }
+    .sobre-texto li { padding: 0.4rem 0 0.4rem 1.8rem; position: relative; color: var(--violeta-700); font-weight: 500; font-size: 0.85rem; }
+    .sobre-texto li::before { content: '✓'; position: absolute; left: 0; top: 0.4rem; width: 20px; height: 20px; background: var(--violeta-100); color: var(--violeta-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; }
+    .sobre-visual { display: flex; align-items: center; justify-content: center; }
+    .sobre-circulo { width: 100%; max-width: 200px; aspect-ratio: 1; border-radius: 24px; background: linear-gradient(135deg, var(--violeta-400), var(--violeta-700)); display: flex; align-items: center; justify-content: center; box-shadow: var(--sombra-fuerte); animation: flotar 4s ease-in-out infinite; padding: 10px; color: white; font-size: 5rem; font-weight: 900; }
+    @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* ===== REDES BOTONES ===== */
+    .redes-botones { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .redes-botones a {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0.45rem 0.9rem;
+      border-radius: 25px; font-weight: 600; font-size: 0.75rem; transition: var(--transicion);
+      box-shadow: var(--sombra);
+    }
+    .redes-botones a:hover { transform: translateY(-2px); box-shadow: var(--sombra-fuerte); }
+    .btn-telegram { background: #0088cc; color: #fff; }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-apklis { background: #9c27b0; color: #fff; }
+    .btn-github { background: #333; color: #fff; }
+
+    /* ===== CARACTERÍSTICAS ===== */
+    .features-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+    .feature-card { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radio); box-shadow: var(--sombra); text-align: center; transition: var(--transicion); border-top: 4px solid var(--violeta-400); }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-fuerte); border-top-color: var(--violeta-700); }
+    .feature-icon { width: 50px; height: 50px; margin: 0 auto 0.8rem; border-radius: 50%; background: var(--violeta-50); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--violeta-600); transition: var(--transicion); }
+    .feature-card:hover .feature-icon { background: var(--violeta-600); color: #fff; transform: rotate(-8deg) scale(1.1); }
+    .feature-card h3 { color: var(--violeta-800); margin-bottom: 0.4rem; font-size: 1rem; }
+    .feature-card p { color: var(--gris-texto); font-size: 0.8rem; }
+
+    /* ===== COMPATIBILIDAD ===== */
+    .compat-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+    .compat-card { background: var(--bg-card); padding: 1rem; border-radius: var(--radio); box-shadow: var(--sombra); }
+    .compat-card i { color: var(--violeta-600); width: 36px; height: 36px; margin-bottom: 0.6rem; }
+
+    /* ===== GALERÍA ===== */
+    .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; justify-items: center; }
+    .gallery-item { display: flex; flex-direction: column; align-items: center; }
+    .phone-frame {
+      width: 140px; height: 280px; background: #1a1a1a; border-radius: 20px;
+      padding: 8px 5px; box-shadow: 0 10px 25px rgba(0,0,0,0.3), inset 0 0 0 2px #333;
+      position: relative; overflow: hidden; margin-bottom: 8px; border: 2px solid #444;
+    }
+    .phone-frame::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 40px; height: 10px; background: #1a1a1a; border-radius: 0 0 10px 10px; z-index: 2;
+    }
+    .phone-screen {
+      width: 100%; height: 100%; background: #f0f0f0; border-radius: 14px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; color: #666; background-size: cover; background-position: center;
+    }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item h4 { text-align: center; color: var(--violeta-800); font-size: 0.85rem; }
+
+    /* ===== PUBLICIDAD ===== */
+    .pub-marquee { overflow: hidden; white-space: nowrap; padding: 1rem 0; background: var(--bg-card); border-radius: var(--radio); box-shadow: var(--sombra); margin-top: 1rem; position: relative; width: 100%; }
+    .pub-track { display: inline-flex; gap: 15px; animation: scrollPub 25s linear infinite; align-items: center; }
+    .pub-track:hover { animation-play-state: paused; }
+    .pub-item { width: 200px; height: 120px; border-radius: 10px; object-fit: cover; background: var(--violeta-100); border: 2px solid var(--violeta-300); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    @keyframes scrollPub { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ===== MAPA ===== */
+    .mapa-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: center; }
+    .mapa-lista { list-style: none; }
+    .mapa-lista li { padding: 8px 0; border-bottom: 1px solid var(--violeta-100); display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .mapa-lista i { color: var(--violeta-600); width: 16px; height: 16px; }
+
+    /* ===== FAQ Y TIPS ===== */
+    .faq-item { background: var(--bg-card); border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; box-shadow: var(--sombra); }
+    .faq-question { padding: 0.8rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--violeta-800); font-size: 0.85rem; }
+    .faq-answer { padding: 0 1rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; color: var(--gris-texto); font-size: 0.8rem; }
+    .faq-item.active .faq-answer { padding: 0.8rem 1rem; max-height: 500px; }
+
+    .tips-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .tip-card { background: var(--bg-card); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--violeta-500); box-shadow: var(--sombra); white-space: pre-line; font-size: 0.8rem; }
+    .tip-card h4 { color: var(--violeta-800); margin-bottom: 0.4rem; font-size: 0.9rem; }
+
+    /* ===== LEGAL ===== */
+    .legal-content { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radio); box-shadow: var(--sombra); margin-bottom: 1.2rem; }
+    .legal-content h3 { color: var(--violeta-800); margin-bottom: 0.8rem; font-size: 1rem; }
+    .legal-content p { margin-bottom: 0.8rem; font-size: 0.8rem; }
+    
+    .changelog-item { border-left: 3px solid var(--violeta-500); padding-left: 1rem; margin-bottom: 1rem; position: relative; }
+    .changelog-item::before { content: ''; position: absolute; left: -7px; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--violeta-500); }
+    .changelog-item h4 { color: var(--violeta-800); margin-bottom: 0.4rem; font-size: 0.85rem; }
+    .changelog-item p { font-size: 0.8rem; }
+
+    /* ===== STAFF ===== */
+    .staff-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; text-align: center; }
+    .staff-card { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radio); box-shadow: var(--sombra); transition: var(--transicion); }
+    .staff-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-fuerte); }
+    .staff-avatar {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 0.8rem;
+      background: var(--violeta-200); display: flex; align-items: center; justify-content: center;
+      color: var(--violeta-800); font-size: 2rem; font-weight: 900; overflow: hidden;
+      border: 3px solid var(--violeta-300);
+    }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .staff-card h3 { color: var(--violeta-800); font-size: 1rem; }
+    .staff-card p { color: var(--violeta-600); font-weight: 600; font-size: 0.75rem; margin-bottom: 6px; }
+
+    /* ===== CONTACTO ===== */
+    .contacto-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .contacto-info h3 { color: var(--violeta-800); margin-bottom: 0.8rem; font-size: 1.1rem; }
+    .contacto-dato { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem; padding: 0.6rem; border-radius: 8px; background: var(--bg-card); box-shadow: 0 2px 8px rgba(106,27,154,0.08); transition: var(--transicion); }
+    .contacto-dato:hover { transform: translateX(4px); box-shadow: var(--sombra); }
+    .contacto-dato .icono { width: 36px; height: 36px; border-radius: 50%; background: var(--violeta-100); color: var(--violeta-700); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .contacto-dato span, .contacto-dato a { color: var(--violeta-800); font-weight: 500; word-break: break-word; font-size: 0.8rem; }
+
+    form { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radio); box-shadow: var(--sombra); }
+    .form-group { margin-bottom: 0.8rem; }
+    .form-group label { display: block; margin-bottom: 0.3rem; color: var(--violeta-800); font-weight: 600; font-size: 0.8rem; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.6rem; border: 2px solid var(--violeta-100); border-radius: 8px; font-family: inherit; font-size: 0.85rem; color: var(--gris-texto); background: var(--violeta-50); transition: var(--transicion); outline: none; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--violeta-400); background: var(--bg-card); box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.12); }
+    .btn-enviar { width: 100%; background: linear-gradient(135deg, var(--violeta-600), var(--violeta-400)); color: #fff; padding: 0.7rem; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: var(--transicion); }
+    .btn-enviar:hover { background: linear-gradient(135deg, var(--violeta-700), var(--violeta-500)); transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--violeta-900); color: var(--violeta-100); padding: 2rem 1rem 1rem; text-align: center; position: relative; overflow: hidden; z-index: 1; width: 100%; }
+    footer::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(225,190,231,0.08) 0%, transparent 60%); clip-path: polygon(0 60%, 40% 100%, 0 100%); pointer-events: none; }
+    footer::after { content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(225,190,231,0.08) 0%, transparent 60%); clip-path: polygon(60% 100%, 100% 60%, 100% 100%); pointer-events: none; }
+
+    .footer-logo { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 0.8rem; color: #fff; font-size: 1.1rem; font-weight: 700; position: relative; z-index: 2; }
+    .footer-logo img { width: 36px; height: 36px; border-radius: 8px; background: #fff; padding: 2px; }
+
+    .footer-redes-titulo { font-size: 0.9rem; font-weight: 700; color: #fff; margin: 1rem 0 0.6rem; position: relative; z-index: 2; }
+    .footer-redes { display: flex; justify-content: center; gap: 0.6rem; margin: 0.8rem 0; position: relative; z-index: 2; flex-wrap: wrap; }
+    .footer-redes a { width: 36px; height: 36px; border-radius: 50%; background: var(--violeta-700); color: var(--violeta-100); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; transition: var(--transicion); }
+    .footer-redes a:hover { background: var(--violeta-400); color: #fff; transform: translateY(-3px); }
+    .footer-copy { border-top: 1px solid rgba(206,147,216,0.2); padding-top: 0.8rem; margin-top: 0.8rem; font-size: 0.75rem; color: var(--violeta-300); position: relative; z-index: 2; }
+    .firma-digital { font-family: monospace; color: var(--violeta-400); margin-top: 6px; font-size: 0.7rem; }
+
+    /* ===== BOTONES FLOTANTES ===== */
+    .float-buttons { position: fixed; bottom: 15px; right: 15px; display: flex; flex-direction: column; gap: 8px; z-index: 999; }
+    .btn-float { width: 38px; height: 38px; border-radius: 50%; background: var(--violeta-600); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--sombra-fuerte); transition: var(--transicion); font-size: 0.9rem; }
+    .btn-float:hover { background: var(--violeta-800); transform: translateY(-2px); }
+    .btn-float.hidden { display: none; }
+    .float-whatsapp { background: #25D366; }
+    .float-whatsapp:hover { background: #128C7E; }
+
+    /* ===== RESPONSIVE (PC Y TABLET) ===== */
+    @media (min-width: 600px) {
+      .features-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .tips-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .staff-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .phone-frame { width: 160px; height: 320px; }
+      .sobre-circulo { max-width: 240px; font-size: 6rem; }
+    }
+
+    @media (min-width: 900px) {
+      section { padding: 3rem 2rem; }
+      .sobre-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .mapa-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .contacto-grid { grid-template-columns: 1fr 1.2fr; gap: 2rem; }
+      .sobre-circulo { max-width: 280px; font-size: 7rem; }
+      .phone-frame { width: 180px; height: 360px; }
+      .hero { height: 80vh; min-height: 500px; }
+      .slide-content h1 { font-size: clamp(2rem, 5vw, 3rem); }
+      .slide-content p { font-size: clamp(0.9rem, 2vw, 1.1rem); }
+      .btn { padding: 0.75rem 1.5rem; font-size: 0.9rem; }
+      .footer-redes a { width: 40px; height: 40px; font-size: 1rem; }
+      .nav-container { padding: 0.6rem 1.5rem; }
+      .logo { font-size: 1.5rem; }
+      .logo img { width: 50px; height: 50px; }
+      .nav-tools { font-size: 0.85rem; gap: 15px; }
+      .search-input { width: 160px; font-size: 0.85rem; }
+      .search-input:focus { width: 220px; }
+      .btn-tool { font-size: 0.8rem; padding: 5px 10px; }
+      .float-buttons { bottom: 25px; right: 25px; gap: 10px; }
+      .btn-float { width: 45px; height: 45px; font-size: 1rem; }
+    }
+
+    /* ===== FRASE DEL DÍA ===== */
+    .frase-dia { position: absolute; bottom: 45px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 20px; color: var(--violeta-100); font-style: italic; font-size: 0.7rem; z-index: 5; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); text-align: center; width: 90%; max-width: 350px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .frase-dia i { color: var(--violeta-300); width: 14px; height: 14px; }
+
+    /* ===== NOVEDADES ===== */
+    .novedades-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .novedad-card { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radio); box-shadow: var(--sombra); border-left: 4px solid var(--violeta-500); }
+    .novedad-card h3 { color: var(--violeta-800); margin-bottom: 0.4rem; font-size: 1rem; }
+    .novedad-card p { color: var(--gris-texto); font-size: 0.85rem; }
+    .novedad-card .fecha { font-size: 0.75rem; color: var(--violeta-500); font-weight: 600; margin-bottom: 0.4rem; display: block; }
+
+    /* ===== VALORACIONES ===== */
+    .rating-container { text-align: center; background: var(--bg-card); padding: 1.5rem; border-radius: var(--radio); box-shadow: var(--sombra); }
+    .stars { display: flex; justify-content: center; gap: 8px; margin: 0.8rem 0; }
+    .star { font-size: 2rem; cursor: pointer; color: #ccc; transition: color 0.2s; }
+    .star.active, .star:hover { color: #ffc107; }
+    .rating-text { font-size: 0.95rem; color: var(--violeta-800); font-weight: 600; }
+
+    /* ===== QR Y DESCARGA ===== */
+    .qr-container { display: flex; flex-direction: column; align-items: center; background: var(--bg-card); padding: 1.5rem; border-radius: var(--radio); box-shadow: var(--sombra); width: 100%; }
+    .qr-container img { width: 160px; height: 160px; margin-bottom: 0.8rem; border-radius: 8px; }
+    .download-count { font-size: 1.1rem; font-weight: 700; color: var(--violeta-700); margin: 0.8rem 0; }
+    .banner-descarga { background: linear-gradient(135deg, var(--violeta-600), var(--violeta-400)); color: #fff; padding: 0.7rem 1.2rem; border-radius: 25px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 0.8rem; cursor: pointer; transition: var(--transicion); font-size: 0.85rem; }
+    .banner-descarga:hover { transform: scale(1.05); }
+
+    /* ===== GRÁFICO ===== */
+    .chart-container { display: flex; align-items: flex-end; justify-content: space-around; height: 150px; background: var(--bg-card); border-radius: var(--radio); padding: 0.8rem; box-shadow: var(--sombra); width: 100%; }
+    .chart-bar { width: 30px; background: linear-gradient(to top, var(--violeta-600), var(--violeta-300)); border-radius: 6px 6px 0 0; position: relative; transition: height 0.5s ease; }
+    .chart-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; color: var(--violeta-800); }
+
+    /* ===== COMPARATIVA ===== */
+    .comparativa-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); font-size: 0.75rem; }
+    .comparativa-table th, .comparativa-table td { padding: 0.5rem 0.3rem; text-align: center; border-bottom: 1px solid var(--violeta-100); }
+    .comparativa-table th { background: var(--violeta-600); color: #fff; font-size: 0.7rem; }
+    .comparativa-table tr:hover { background: var(--violeta-50); }
+    .comparativa-table .check { color: var(--color-exito); font-weight: bold; }
+    .comparativa-table .cross { color: var(--color-peligro); font-weight: bold; }
+
+    /* ===== GUÍAS ===== */
+    .guias-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .guia-card { background: var(--bg-card); padding: 1.2rem; border-radius: var(--radio); box-shadow: var(--sombra); text-align: center; }
+    .guia-card i { color: var(--violeta-600); width: 36px; height: 36px; margin-bottom: 0.8rem; }
+    .guia-card h3 { color: var(--violeta-800); margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .guia-card p { color: var(--gris-texto); font-size: 0.8rem; margin-bottom: 0.8rem; }
+
+    /* ===== GITHUB ===== */
+    .github-container { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radio); box-shadow: var(--sombra); text-align: center; }
+    .github-container .btn-github { margin-top: 0.8rem; }
+    .github-icon-svg { display: inline-block; vertical-align: middle; margin-right: 4px; }
+
+    /* Ajustes para móvil (pantallas pequeñas) */
+    @media (max-width: 599px) {
+      .nav-container { padding: 0.4rem 0.8rem; }
+      .logo { font-size: 1.1rem; }
+      .logo img { width: 34px; height: 34px; }
+      .logo small { font-size: 0.55rem; }
+      .nav-tools { width: 100%; justify-content: space-between; font-size: 0.65rem; gap: 5px; }
+      .search-input { width: 70px; font-size: 0.65rem; }
+      .search-input:focus { width: 100px; }
+      .btn-tool { font-size: 0.65rem; padding: 3px 6px; }
+      .lang-select { font-size: 0.65rem; }
+      .user-panel { width: 100%; right: -100%; }
+      .float-buttons { bottom: 12px; right: 12px; gap: 6px; }
+      .btn-float { width: 34px; height: 34px; font-size: 0.8rem; }
+      .slide-content img { width: 60px; height: 60px; }
+      .slide-content h1 { font-size: clamp(1.3rem, 5vw, 2rem); }
+      .slide-content p { font-size: 0.85rem; }
+      .btn { padding: 0.5rem 1rem; font-size: 0.75rem; }
+      .titulo-seccion h2 { font-size: 1.2rem; }
+      .titulo-seccion p { font-size: 0.8rem; }
+      .phone-frame { width: 130px; height: 260px; }
+      .star { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PARTÍCULAS DE FONDO -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="logo">
+        <img src="logo.png" alt="Logo Zunzún" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect fill=\'%236a1b9a\' width=\'100\' height=\'100\'/><text x=\'50\' y=\'70\' font-size=\'60\' fill=\'white\' text-anchor=\'middle\'>Z</text></svg>'" />
+        <div>
+          <span>Zunzún</span>
+          <small>www.zunzun.cu</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+
+      <nav>
+        <ul id="menuNav">
+          <li><a href="#inicio"><i data-lucide="home"></i> Inicio</a></li>
+          <li><a href="#caracteristicas"><i data-lucide="star"></i> Características</a></li>
+          <li><a href="#capturas"><i data-lucide="image"></i> App</a></li>
+          <li><a href="#faq"><i data-lucide="help-circle"></i> FAQ</a></li>
+          <li><a href="#tips"><i data-lucide="lightbulb"></i> Tips</a></li>
+          <li><a href="#legal"><i data-lucide="file-text"></i> Legal</a></li>
+          <li><a href="#contacto" class="btn-nav"><i data-lucide="mail"></i> Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <span id="hora-cuba" title="Hora de Cuba"><i data-lucide="clock" style="width:14px;"></i> --:--</span>
+        <span title="Visitas"><i data-lucide="eye" style="width:14px;"></i> <span id="contador-visitas">0</span></span>
+        <span id="status-conexion" class="status-dot online" title="En línea"></span>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar..." />
+          <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <select id="lang-select" class="lang-select" title="Idioma">
+          <option value="es">🇪🇸 ES</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="pt">🇧🇷 PT</option>
+        </select>
+
+        <button class="btn-tool" id="theme-toggle" title="Cambiar Tema">
+          <span class="icon-sun" style="display:none;"><i data-lucide="sun"></i></span>
+          <span class="icon-moon"><i data-lucide="moon"></i></span>
+          <span class="theme-text">Oscuro</span>
+        </button>
+
+        <button class="btn-tool" id="user-toggle" title="Usuario"><i data-lucide="user"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANEL DE USUARIO -->
+  <div class="user-panel" id="userPanel">
+    <button class="close-panel" id="closeUserPanel">✕</button>
+    <h3>Registro / Iniciar Sesión</h3>
+    <div id="userForm">
+      <input type="text" id="userName" placeholder="Nombre de usuario" />
+      <input type="email" id="userEmail" placeholder="Correo electrónico" />
+      <button id="btnRegister">Registrarse</button>
+    </div>
+    <div id="userInfo" style="display:none;">
+      <p>Bienvenido, <strong id="displayUserName"></strong></p>
+      <button id="btnLogout" style="margin-top:0.8rem; background:var(--color-peligro);">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="slide slide-1 active">
+      <div class="slide-content">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'"/>
+        <h1 data-i18n="hero1_title">Bienvenido a Zunzún</h1>
+        <div class="url">www.zunzun.cu</div>
+        <p data-i18n="hero1_desc">Tu plataforma cubana para conectar, compartir y crecer. Simple, rápida y hecha para ti.</p>
+        <div class="hero-botones">
+          <a href="https://t.me/zunzun_chat" target="_blank" class="btn btn-primary"><i data-lucide="user-plus"></i> <span>🫂 Grupo de Telegram</span></a>
+          <a href="https://t.me/zunzun_canal" target="_blank" class="btn btn-outline"><i data-lucide="info"></i> <span>📢 Canal de Telegram</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="slide slide-2">
+      <div class="slide-content">
+        <i data-lucide="message-circle" style="width:60px; height:60px; margin:0 auto 15px; color:#fff;"></i>
+        <h1 data-i18n="hero2_title">Mensajería Instantánea</h1>
+        <p data-i18n="hero2_desc">Conecta con amigos y familiares en tiempo real, sin importar la distancia.</p>
+        <a href="#capturas" class="btn btn-primary"><i data-lucide="smartphone"></i> <span>Ver la App</span></a>
+      </div>
+    </div>
+    <div class="slide slide-3">
+      <div class="slide-content">
+        <i data-lucide="zap" style="width:60px; height:60px; margin:0 auto 15px; color:#fff;"></i>
+        <h1 data-i18n="hero3_title">Súper Rápida y Ligera</h1>
+        <p data-i18n="hero3_desc">Diseñada para funcionar perfectamente incluso con conexiones de bajo ancho de banda.</p>
+      </div>
+    </div>
+    <div class="slide slide-4">
+      <div class="slide-content">
+        <i data-lucide="shield-check" style="width:60px; height:60px; margin:0 auto 15px; color:#fff;"></i>
+        <h1 data-i18n="hero4_title">Seguridad Garantizada</h1>
+        <p data-i18n="hero4_desc">Tu privacidad es nuestra prioridad. Tus datos están protegidos con los más altos estándares.</p>
+      </div>
+    </div>
+    <div class="slide slide-5">
+      <div class="slide-content">
+        <i data-lucide="globe" style="width:60px; height:60px; margin:0 auto 15px; color:#fff;"></i>
+        <h1 data-i18n="hero5_title">Hecho en Cuba para el Mundo</h1>
+        <p data-i18n="hero5_desc">Únete a la comunidad de Zunzún. Conecta, comparte y descubre nuevas formas de comunicarte.</p>
+      </div>
+    </div>
+    <div class="slider-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+      <div class="dot" onclick="goToSlide(3)"></div>
+      <div class="dot" onclick="goToSlide(4)"></div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE NOSOTROS ===== -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <h2 data-i18n="sobre_title">Sobre Zunzún</h2>
+          <p data-i18n="sobre_p1">
+            <strong>Zunzún</strong> nace con la idea de crear un espacio digital cubano,
+            accesible para todos. Nuestro nombre honra al ave más pequeña y veloz de Cuba,
+            símbolo de agilidad, libertad y belleza natural.
+          </p>
+          <p data-i18n="sobre_p2">
+            Queremos ofrecer una plataforma que funcione con los recursos disponibles
+            en nuestra isla: ligera, funcional y con una experiencia de usuario excepcional.
+          </p>
+          <ul>
+            <li>Diseño adaptado a la realidad cubana</li>
+            <li>Optimización para conexiones de bajo ancho de banda</li>
+            <li>Interfaz moderna y atractiva en tonos violeta</li>
+            <li>Comprometidos con la privacidad de nuestros usuarios</li>
+          </ul>
+          <div class="redes-botones">
+            <a href="https://t.me/zunzun_chat" target="_blank" class="btn-telegram"><i data-lucide="send"></i> Grupo Telegram</a>
+            <a href="https://t.me/zunzun_canal" target="_blank" class="btn-telegram"><i data-lucide="radio"></i> Canal Telegram</a>
+            <a href="https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari?s=cl&p=a&iam=2" target="_blank" class="btn-whatsapp"><i data-lucide="message-circle"></i> Grupo WhatsApp</a>
+            <a href="https://chat.whatsapp.com/EvkV5Tq8OMyJez96K4JHJq" target="_blank" class="btn-whatsapp"><i data-lucide="radio"></i> Canal WhatsApp</a>
+            <a href="#" class="btn-apklis" id="linkApklis1"><i data-lucide="bug"></i> Apklis.cu</a>
+            <a href="https://chat.todus.cu/61fc6d87c6864e4ab2fac51cd6540d13" target="_blank" class="btn-telegram"><i data-lucide="users"></i> Grupo toDus</a>
+            <a href="https://chat.todus.cu/@a0337bbd7e064199b235fa74005bd390" target="_blank" class="btn-telegram"><i data-lucide="radio"></i> Canal toDus</a>
+          </div>
+        </div>
+        <div class="sobre-visual">
+          <div class="sobre-circulo">Z</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE LA APP ===== -->
+  <section id="sobre-app" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="info"></i> Sobre la App Zunzún</h2>
+        <p>La app cubana de mensajería instantánea a través del correo electrónico</p>
+        <div class="linea"></div>
+      </div>
+      <div class="legal-content">
+        <p>
+          <strong>Zunzún</strong> es una aplicación de mensajería instantánea desarrollada en Cuba que funciona a través del correo electrónico (Nauta o Gmail). 
+          Ha sido diseñada para ser ligera, rápida y segura, adaptándose a las condiciones de conectividad del país.
+        </p>
+        <p>
+          Con Zunzún, los usuarios pueden comunicarse con amigos y familiares en tiempo real, compartir archivos, 
+          enviar mensajes de voz, y mucho más, todo desde la comodidad de su dispositivo Android.
+        </p>
+        <p>
+          La aplicación ha evolucionado desde sus inicios, incorporando nuevas funcionalidades como los Now (estados), 
+          la bandeja de entrada, la personalización de temas, y la posibilidad de usar stickers de otras aplicaciones.
+        </p>
+        <p>
+          Zunzún es más que una app de mensajería, es una comunidad que crece cada día y que busca conectar a todos los cubanos, 
+          dentro y fuera de la isla.
+        </p>
+        <div class="redes-botones">
+          <a href="https://t.me/zunzun_chat" target="_blank" class="btn-telegram"><i data-lucide="send"></i> Grupo Telegram</a>
+          <a href="https://t.me/zunzun_canal" target="_blank" class="btn-telegram"><i data-lucide="radio"></i> Canal Telegram</a>
+          <a href="https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari?s=cl&p=a&iam=2" target="_blank" class="btn-whatsapp"><i data-lucide="message-circle"></i> Grupo WhatsApp</a>
+          <a href="https://chat.whatsapp.com/EvkV5Tq8OMyJez96K4JHJq" target="_blank" class="btn-whatsapp"><i data-lucide="radio"></i> Canal WhatsApp</a>
+          <a href="#" class="btn-apklis" id="linkApklis2"><i data-lucide="bug"></i> Apklis.cu</a>
+          <a href="https://chat.todus.cu/61fc6d87c6864e4ab2fac51cd6540d13" target="_blank" class="btn-telegram"><i data-lucide="users"></i> Grupo toDus</a>
+          <a href="https://chat.todus.cu/@a0337bbd7e064199b235fa74005bd390" target="_blank" class="btn-telegram"><i data-lucide="radio"></i> Canal toDus</a>
+        </div>
+        <p style="margin-top:1rem;"><strong>¡Únete a la comunidad Zunzún!</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE EL DESARROLLADOR ===== -->
+  <section id="desarrollador">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="user"></i> Sobre el Desarrollador</h2>
+        <p>Conoce a Milkár Lixán Pupo Riverón</p>
+        <div class="linea"></div>
+      </div>
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <h2>Milkár Lixán Pupo Riverón</h2>
+          <p>
+            <strong>Milkár Lixán Pupo Riverón</strong> es el creador y desarrollador principal de la Web Plana de Zunzún. 
+            Apasionado por la tecnología y el desarrollo web, ha dedicado su tiempo a crear una plataforma accesible, 
+            moderna y adaptada a las necesidades de la comunidad cubana.
+          </p>
+          <p>
+            Su objetivo con Zunzún es ofrecer una herramienta de divulgación que permita a todos los cubanos 
+            conocer las bondades de la aplicación de mensajería instantánea Zunzún, manteniendo siempre 
+            un diseño atractivo y funcional.
+          </p>
+          <ul>
+            <li>Desarrollador Web Full Stack</li>
+            <li>Creador de la Web Plana de Zunzún</li>
+            <li>Apasionado por el diseño y la usabilidad</li>
+            <li>Comprometido con la comunidad cubana</li>
+          </ul>
+          <p style="margin-top:1rem;"><strong>Contacto:</strong> maniabon.76@gmail.com</p>
+        </div>
+        <div class="sobre-visual">
+          <div class="staff-avatar" style="width:150px; height:150px; font-size:3rem;">
+            <img src="img/desarrollador.jpg" alt="Milkár Lixán Pupo Riverón" onerror="this.style.display='none'; this.parentElement.innerHTML='M';" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CARACTERÍSTICAS ===== -->
+  <section id="caracteristicas">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2 data-i18n="feat_title"><i data-lucide="sparkles"></i> ¿Por qué elegir Zunzún?</h2>
+        <p data-i18n="feat_desc">Diseñado pensando en la comunidad cubana</p>
+        <div class="linea"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="zap"></i></div>
+          <h3>Rápido y ligero</h3>
+          <p>Optimizado para conexiones lentas. Carga veloz incluso con poco ancho de banda.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="lock"></i></div>
+          <h3>Seguro</h3>
+          <p>Tu privacidad es prioridad. Protegemos tus datos con los más altos estándares.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="smartphone"></i></div>
+          <h3>100% adaptable</h3>
+          <p>Funciona perfecto en móvil, tablet y computadora sin importar el dispositivo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="flag"></i></div>
+          <h3>Hecho en Cuba</h3>
+          <p>Desarrollado por y para cubanos, entendiendo nuestras necesidades reales.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="users"></i></div>
+          <h3>Comunidad</h3>
+          <p>Conecta con personas, comparte ideas y forma parte de una red que crece cada día.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="palette"></i></div>
+          <h3>Diseño moderno</h3>
+          <p>Interfaz limpia, intuitiva y agradable para que disfrutes cada visita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPATIBILIDAD ===== -->
+  <section id="compatibilidad" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="link"></i> Compatibilidad Total</h2>
+        <p>Zunzún se integra con tus aplicaciones de mensajería favoritas</p>
+      </div>
+      <div class="compat-grid">
+        <div class="compat-card">
+          <i data-lucide="message-square"></i>
+          <h3>WhatsApp</h3>
+          <p>Comparte contenido de Zunzún directamente en tus chats de WhatsApp.</p>
+        </div>
+        <div class="compat-card">
+          <i data-lucide="send"></i>
+          <h3>Telegram</h3>
+          <p>Sincroniza notificaciones y comparte enlaces fácilmente en Telegram.</p>
+        </div>
+        <div class="compat-card">
+          <i data-lucide="mail"></i>
+          <h3>Email</h3>
+          <p>Envía invitaciones y notificaciones directamente a tu correo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALORACIONES ===== -->
+  <section id="valoraciones" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="star"></i> Valoraciones</h2>
+        <p>¿Qué te parece Zunzún? ¡Puntúa la app!</p>
+      </div>
+      <div class="rating-container">
+        <div class="stars" id="stars">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <div class="rating-text" id="ratingText">Sin valorar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QR Y DESCARGA ===== -->
+  <section id="descarga">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="download"></i> Descarga Zunzún</h2>
+        <p>Escanea el código QR o descarga el APK desde Apklis</p>
+      </div>
+      <div class="qr-container">
+        <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://apklis.cu/application/cu.zetas.zunzun" alt="Código QR" />
+        <div class="download-count">📥 <span id="downloadCount">1000</span>+ descargas</div>
+        <div class="banner-descarga" id="bannerDescarga">
+          <i data-lucide="download"></i> Descargar APK
+        </div>
+        <a href="#" class="btn-apklis" id="linkApklis3" style="margin-top:0.8rem; padding:0.6rem 1.2rem; border-radius:25px; display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:0.85rem;">
+          <i data-lucide="bug"></i> Ir a Apklis.cu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERÍA ===== -->
+  <section id="capturas" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2 data-i18n="gal_title"><i data-lucide="image"></i> Así es Zunzún por dentro</h2>
+        <p data-i18n="gal_desc">Capturas reales de la aplicación</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="phone-frame">
+            <div class="phone-screen" style="background-image: url('img/captura1.jpg'); background-size: cover; background-position: center;">
+              <img src="img/captura1.jpg" alt="Chat" style="display:none;" onerror="this.parentElement.style.background='#ce93d8'; this.parentElement.innerHTML='<span style=\'color:white; font-weight:bold;\'>Chat</span>';"/>
+            </div>
+          </div>
+          <h4>Chat</h4>
+        </div>
+        <div class="gallery-item">
+          <div class="phone-frame">
+            <div class="phone-screen" style="background-image: url('img/captura2.jpg'); background-size: cover; background-position: center;">
+              <img src="img/captura2.jpg" alt="Perfil" style="display:none;" onerror="this.parentElement.style.background='#ba68c8'; this.parentElement.innerHTML='<span style=\'color:white; font-weight:bold;\'>Perfil</span>';"/>
+            </div>
+          </div>
+          <h4>Perfil</h4>
+        </div>
+        <div class="gallery-item">
+          <div class="phone-frame">
+            <div class="phone-screen" style="background-image: url('img/captura3.jpg'); background-size: cover; background-position: center;">
+              <img src="img/captura3.jpg" alt="Grupos" style="display:none;" onerror="this.parentElement.style.background='#9c27b0'; this.parentElement.innerHTML='<span style=\'color:white; font-weight:bold;\'>Grupos</span>';"/>
+            </div>
+          </div>
+          <h4>Grupos</h4>
+        </div>
+        <div class="gallery-item">
+          <div class="phone-frame">
+            <div class="phone-screen" style="background-image: url('img/captura4.jpg'); background-size: cover; background-position: center;">
+              <img src="img/captura4.jpg" alt="Ajustes" style="display:none;" onerror="this.parentElement.style.background='#7b1fa2'; this.parentElement.innerHTML='<span style=\'color:white; font-weight:bold;\'>Ajustes</span>';"/>
+            </div>
+          </div>
+          <h4>Ajustes</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PUBLICIDAD ===== -->
+  <section id="publicidad">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="megaphone"></i> Descubre más</h2>
+      </div>
+      <div class="pub-marquee">
+        <div class="pub-track">
+          <img src="img/pub1.jpg" class="pub-item" alt="Pub 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%23e1bee7\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%236a1b9a\' font-size=\'16\'>Zunzún App</text></svg>'"/>
+          <img src="img/pub2.jpg" class="pub-item" alt="Pub 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%23ce93d8\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%234a148c\' font-size=\'16\'>Conecta</text></svg>'"/>
+          <img src="img/pub3.jpg" class="pub-item" alt="Pub 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%23ba68c8\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%23fff\' font-size=\'16\'>Seguro</text></svg>'"/>
+          <img src="img/pub4.jpg" class="pub-item" alt="Pub 4" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%239c27b0\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%23fff\' font-size=\'16\'>Momentos</text></svg>'"/>
+          <img src="img/pub5.jpg" class="pub-item" alt="Pub 5" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%237b1fa2\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%23fff\' font-size=\'16\'>Únete</text></svg>'"/>
+          <img src="img/pub1.jpg" class="pub-item" alt="Pub 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%23e1bee7\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%236a1b9a\' font-size=\'16\'>Zunzún App</text></svg>'"/>
+          <img src="img/pub2.jpg" class="pub-item" alt="Pub 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%23ce93d8\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%234a148c\' font-size=\'16\'>Conecta</text></svg>'"/>
+          <img src="img/pub3.jpg" class="pub-item" alt="Pub 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'120\'><rect fill=\'%23ba68c8\' width=\'200\' height=\'120\'/><text x=\'100\' y=\'65\' text-anchor=\'middle\' fill=\'%23fff\' font-size=\'16\'>Seguro</text></svg>'"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GRÁFICO ===== -->
+  <section id="crecimiento" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="trending-up"></i> Crecimiento de Usuarios</h2>
+        <p>Nuestra comunidad crece cada año</p>
+      </div>
+      <div class="chart-container">
+        <div class="chart-bar" style="height: 30%;"><span>2023</span></div>
+        <div class="chart-bar" style="height: 55%;"><span>2024</span></div>
+        <div class="chart-bar" style="height: 75%;"><span>2025</span></div>
+        <div class="chart-bar" style="height: 100%;"><span>2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAPA ===== -->
+  <section id="mapa">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="map-pin"></i> ¿Dónde se usa Zunzún?</h2>
+        <p>Creciendo en Cuba y el mundo</p>
+      </div>
+      <div class="mapa-grid">
+        <ul class="mapa-lista">
+          <li><span style="font-size:1.2rem;">🇨🇺</span> Cuba: Todo el territorio nacional</li>
+          <li><span style="font-size:1.2rem;">🇪🇸</span> España: Comunidad cubana residente</li>
+          <li><span style="font-size:1.2rem;">🇺🇸</span> Estados Unidos: Familiares y amigos</li>
+          <li><span style="font-size:1.2rem;">🇲🇽</span> México: Red de contactos</li>
+          <li><span style="font-size:1.2rem;">🇷🇺</span> Rusia: Estudiantes y trabajadores</li>
+        </ul>
+        <div style="background: var(--violeta-100); border-radius: var(--radio); height: 180px; display: flex; align-items: center; justify-content: center; color: var(--violeta-600);">
+          <i data-lucide="globe" style="width: 80px; height: 80px;"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPARATIVA ===== -->
+  <section id="comparativa" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="bar-chart-2"></i> Comparativa</h2>
+        <p>Zunzún vs WhatsApp vs Telegram</p>
+      </div>
+      <table class="comparativa-table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>Zunzún</th>
+            <th>WhatsApp</th>
+            <th>Telegram</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gratis</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
+          <tr><td>Funciona con correo</td><td class="check">✔</td><td class="cross">✘</td><td class="cross">✘</td></tr>
+          <tr><td>Optimizado para Cuba</td><td class="check">✔</td><td class="cross">✘</td><td class="cross">✘</td></tr>
+          <tr><td>Cifrado extremo a extremo</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
+          <tr><td>Modo oscuro</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== GUÍAS ===== -->
+  <section id="guias">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="file-text"></i> Guías Descargables</h2>
+        <p>Descarga nuestras guías en PDF</p>
+      </div>
+      <div class="guias-grid">
+        <div class="guia-card">
+          <i data-lucide="book-open"></i>
+          <h3>Guía de Inicio</h3>
+          <p>Aprende a configurar Zunzún paso a paso.</p>
+          <a href="#" class="btn btn-primary" style="margin-top:0.6rem; font-size:0.8rem;">Descargar PDF</a>
+        </div>
+        <div class="guia-card">
+          <i data-lucide="settings"></i>
+          <h3>Guía de Ajustes</h3>
+          <p>Domina todas las opciones de configuración.</p>
+          <a href="#" class="btn btn-primary" style="margin-top:0.6rem; font-size:0.8rem;">Descargar PDF</a>
+        </div>
+        <div class="guia-card">
+          <i data-lucide="help-circle"></i>
+          <h3>Preguntas Frecuentes</h3>
+          <p>Resuelve tus dudas más comunes.</p>
+          <a href="#" class="btn btn-primary" style="margin-top:0.6rem; font-size:0.8rem;">Descargar PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="help-circle"></i> Preguntas Frecuentes</h2>
+        <p>Resolvemos tus dudas</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>1. ¿Qué es Zunzún?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Esta aplicación fue programada para establecer comunicación entre las personas que la utilizan, diseñada para atraer a la mayoría de público por su Moderno Interfaz Gráfico y con la esperanza de que se convierta en otra aplicación de mensajería instantánea a través del correo electrónico, útil y necesaria en cualquier dispositivo Android.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>2. ¿Quién es el desarrollador de Zunzún?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Su desarrollador es Anthony Ruiz, actual desarrollador de la app Zunzún, más el equipo de Staff que son varios los desarrolladores y colaboradores que están haciendo posible que la app salga con todas las funcionalidades y servicios en sus futuras versiones.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>3. ¿Cómo funciona la aplicación?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Funciona a través del correo electrónico (Nauta o Gmail). Utilizando la bolsa de correo nauta o cualquier otra vía de conexión.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>4. ¿Recopila Zunzún algún tipo de información de los usuarios?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Sí, la aplicación necesita, para funcionar, un correo legítimo y su contraseña. El correo si es público, es necesario para la comunicación, por otra parte, la contraseña nunca sale de su teléfono. Los datos que luego son pedidos para llenar el perfil son opcionales y siempre pueden dejarse en blanco. Estos datos no se almacenan en ningún lugar solo en su teléfono y el teléfono del contacto donde se actualizó su perfil.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>5. ¿Tengo privacidad en mis Chats?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Los Chats son totalmente privados, van de un usuario a otro usuario sin pasar por intermediarios y después de recibidos son borrados de la bandeja de entrada del usuario, sin dejar rastro de ningún tipo. También tiene la opción de encriptar de extremo a extremo los mensajes y multimedia enviados.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>6. ¿Funciona con el correo Nauta y con el Gmail también?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Sí, Zunzún funciona tanto con correo Nauta como con Gmail y otros proveedores de correo electrónico. Solo necesitas configurar tu cuenta correctamente.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>7. ¿Añadí un contacto nuevo al teléfono, ¿dónde está?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Si añades algún contacto nuevo al teléfono y no aparece en la lista, usa el botón Actualizar en el apartado "Nueva conversación" para actualizar la lista con el contacto añadido.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>8. ¿Puedo comunicarme con alguien que no use Zunzún?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>No era posible en sus versiones iniciales, ahora a través de la bandeja de entrada el usuario puede comunicarse normalmente por el correo con otra aplicación usando la modalidad de Chat o de correo tradicional. El Chat principal sigue siendo compatible solamente con correos que sean enviados desde la propia APK.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>9. ¿Por qué no me carga ningún contacto? O tengo pocos contactos ¿Qué hago?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>La aplicación carga solamente los contactos de su teléfono que tengan correo. En caso de tener pocos contactos, invite a sus amigos por el botón "Invitar amigos" en el apartado "Nueva conversación" y comparta la aplicación con todos para que así pueda crecer la comunidad de Zunzún.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>10. ¿De qué forma se puede ahorrar más datos?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Para ahorrar datos la aplicación cuenta con determinadas opciones que puede hacer activadas o desactivadas cuando usted lo desee. En el apartado de "Ajustes" vaya a la esquina superior derecha y encontrará un signo de pregunta, tóquelo y luego toque una opción para saber cómo funciona y si consume o no datos. Recuerde siempre que la aplicación funciona con el correo, así que su consumo se adecua a la tarifa de su operadora, en este caso ETECSA para los residentes en Cuba.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>11. ¿Zunzún está disponible para iOS?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>El equipo desarrollador de Zunzún No cuenta con un programador de este sistema Operativo. El equipo de desarrollo de Zunzún anda buscando un desarrollador en esta plataforma iOS, que nos ayude en dicha plataforma.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>12. ¿Por qué no se pueden crear grupos?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>En estos momentos la aplicación está en sus primeros años de desarrollo. En próximas versiones vendrán las opciones de crear Grupos y Canales. Más la opción de crear el APIs de crear bot.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>13. ¿Por qué mi teléfono no funciona el trabajo en segundo plano?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>El trabajo en segundo plano de la aplicación aún está en desarrollo, no funciona para todos los teléfonos, por tanto, si ve que se le detiene la aplicación al activarlo no lo use. Se avisará por el historial de cambios para cuando funcione para todos.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>14. ¿Por qué la aplicación no funciona con el número de teléfono?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>La aplicación no puede ser con número de teléfono ya que esto requeriría una gran infraestructura, dígase un buen Servidor y contrato con ETECSA lo cual no poseemos, para permitirnos el manejo de los números de teléfono.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>15. ¿Por qué no se puede hacer videollamada y audiollamadas?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Las audiollamadas y vídeollamadas al principio de la app no se podían hacer, pero ya en próximas versiones serán implementadas las Audiollamadas y videollamada.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>16. ¿Cómo puedo enterarme que hay una nueva actualización?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Puedes entrar al grupo oficial en el Canal y Grupo en Telegram o ir directo a comprobarlo en Apklis, estos enlaces puedes obtenerlos en el apartado "Acerca de" en los ajustes de la misma app tocando los iconos correspondientes a cada uno.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>17. ¿Se puede usar la aplicación en el Extranjero?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Este servicio aún está en desarrollo, Al principio no pero ya con la nueva versión de Zunzún si se puede usar el correo Gmail. Esto le dará la opción de los Cubanos de comunicarse con su familia en el extranjero simplemente adquiriendo la bolsa de correo Nauta.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>18. ¿Cómo funciona los Now?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Los Now de Zunzún se crearon con la idea general de los Estados de WhatsApp, pero siempre adaptándolos a nuestro entorno y las limitaciones que con el vienen. Para poder ver los Now de alguien debes primero ser su seguidor y para que alguien pueda ver tus Now debe seguirte. Para seguir a alguien debes de entrar a su perfil y allí tocar la opción "SEGUIR", o ir a la opción "Seguir a" en la vista de los contactos, y allí agregar el correo de la persona a la que quieres seguir. La estrella bajo de su perfil representa la cantidad de seguidores que tiene.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>19. ¿Cómo habilitar el acceso a aplicaciones poco seguras en Gmail?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>1- Dar click en la imagen de tu cuenta de Gmail. 2- Luego dar click en "Cuenta de Google". 3- Click en "Seguridad". 4- Ir al apartado "Acceso de aplicaciones poco seguras" y dar click en "Activar acceso". También puedes probar buscar en Google: "como habilitar el acceso a aplicaciones poco seguras en Gmail" y seguir los pasos que te muestra.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>20. ¿Cómo hacer mi copia de seguridad y guardo mis datos?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Se recomienda que hagan una Copia de Seguridad antes de instalar la nueva versión o desinstalar la app de Zunzún por X razones. ¿Cómo guardo mis datos? 1-Ve a ajustes. 2-Toca sobre copia de seguridad. 3-Luego sobre guardar localmente y espera a que te diga que fue (guardado con éxito). 4-Listo sus Chats y seguidores están seguros.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>21. ¿Cómo funciona la calificación de usuario?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>La calificación de usuario es la siguiente: 1-Usuario VIP: si es un usuario oficial de la aplicación. 2-Usuario BetaTester: si tiene activado el beta tester de la aplicación. 3-Usuario Influencer: si tiene más de 300 seguidores. 4-Usuario Micro influencer: si tiene más de 200 seguidores. 5-Usuario Popular: si tiene más de 100 seguidores. 6-Usuario Normal: si tiene menos de 100 seguidores.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>22. ¿Cómo funciona la bandeja de entrada de Zunzún?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>La bandeja de entrada fue pensada y diseñada para el gusto de todos los usuarios que la usen, ya que cuenta con dos formas de visualizar los correos: Modalidad Chat: Parecida a la vista de DeltaChat o Dímelo, donde se pueden ver los correos en forma de chat y ordenados por usuarios. Modalidad tradicional: Parecida a la vista tradicional de ver los correos, ordenados uno debajo del otro. El usuario siempre tiene la opción de desactivar la bandeja de Zunzún si se siente cómodo con la aplicación que esté usando para gestionar su correo.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>23. ¿Cómo puedo encontrar más información sobre Zunzún?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Puedes encontrar más información al respecto de la App, por estos link de su Grupo y Canal en Telegram: Grupo: https://t.me/zunzun_chat | Canal: https://t.me/zunzun_canal</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>24. ¿Cómo puedo usar los Stickers de Telegram y WhatsApp u otro aquí?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>La aplicación soporta las siguientes extensiones para el uso de Stickers: -.tgs, -.webp, -.jpg ó .jpeg, -.png, -.gif. Usted solamente debe de ir a la carpeta de "Zunzún/Sticker", crear dentro una nueva carpeta y copiar en ella todos los Stickers que quiera, luego abrir la aplicación y ya deben de cargar todos.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question"><span>25. ¿Zunzún tiene su Web como algunas apps similares?</span> <i data-lucide="chevron-down"></i></div>
+        <div class="faq-answer"><p>Al principio de sus inicios la app No contaba con una Web, pero ya la app ha madurado y tiene su propio Programador y Desarrollador Web Disney, que ya es parte del equipo de desarrollo y ya pronto tendrá su Web también funcional. Más otra Web Plana o (Landing Page) que su desarrollador es Milkár Lixán Pupo Riverón que al igual que Disney son parte del Staff de Zunzún app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIPS ===== -->
+  <section id="tips" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="lightbulb"></i> Tips ZunzúnChatero</h2>
+        <p>Aprovecha al máximo la aplicación</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>💡 Tips # 1️⃣</h4>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Si tocas la barra que dice Chats cuando hay mensajes nuevos te lleva hasta donde esté el primer Chat con mensajes sin leer aún, y si no hay mensajes nuevos tocarla también te llevará al inicio del Chat.</p>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Si vas al perfil de cualquier usuario y mantienes presionado su correo este se copiará automáticamente al portapapeles.</p>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Recuerde que Zunzún pide su contraseña de correo solamente para iniciar sesión con el mismo, jamás se necesitará para otro fin. No nos hacemos responsables por la pérdida de dicho correo. Actualice la App desde fuentes oficiales, como el Canal o Grupo en Telegram y desde Apklis.</p>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🙌🏻 Al adquirir el Plan toDus que es el mismo del correo electrónico que sirve para Zunzún también, desde Transfermóvil recibes 1GB de Datos Móviles Nacionales, ideales para ahorrar tus Datos Móviles Internacionales.</p>
+          <p>🔹️Con este plan puedes compartir vídeos, imágenes, archivos, mensajes de voz y mucho más, además de enviar mensajes de texto ilimitados.</p>
+          <p>✨ Estos datos se adquieren desde Transfermóvil sin afectar tu saldo principal y además, son Acumulables.</p>
+        </div>
+        <div class="tip-card">
+          <h4>💡 Tips # 2️⃣</h4>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️El nombre "Now" fue una idea original de @roclahy 😱, la administradora de iTecnoGeek, a la cual queremos🥳 agradecerles por permitirnos usarlo 👍 en nuestra aplicación, simplemente es el término perfecto 👌 para nuestro proyecto. 😁</p>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Recuerden leer detenidamente cada opción de los ajustes antes de imaginar cómo debería de funcionar para usted. Muchas de sus dudas serán aclaradas con esto. Paso 1: toque el ícono superior a la derecha. ❓ Paso 2: toque cualquier opción de los ajustes. Le va a salir la siguiente opción. ❓Elija una opción para obtener su explicación.</p>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Si tiene un error al hacer una copia de seguridad, vaya a la carpeta Zunzún en la App y borre la salva anterior, que entra en conflicto con el nuevo sistema de guardado.</p>
+          <p>🔹️Si activó la burbuja de datos, y se le detiene la aplicación, entre con los datos apagados y desactive esta opción.</p>
+          <p>🔹️Si la galería no le funciona o le cargan fotos en negro, borre las fotos y vuelva a subirla, a veces la conexión da error al subirla.</p>
+        </div>
+        <div class="tip-card">
+          <h4>💡 Tips # 3️⃣</h4>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Al tocar encima de un Now de un seguidor tuyo le salen 2 opciones: -Ir al Chat. -Dejar de seguir.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>¿Probaste ya compartir un Tema? 1- Ve a personalizar. 2- Crea un tema propio. 3- Deja presionado sobre el. 4- Dale en compartir y selecciona un Chat. 5- Listo, al usuario que se lo enviaste podrá usar su Tema.</p>
+        </div>
+        <div class="tip-card">
+          <h4>💡 Tips # 4️⃣</h4>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️La opción Usuarios Público te da la opción de ver todos los usuarios que tengan implementada la opción, y a la vez también usted puede activar esa opción en sus ajustes, así podrá conocer más personas y hacer Amistades por todo el país y Chatear con ellas.</p>
+          <p><strong>¿🆂🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️En los ajustes de la App existe el apartado Contáctenos, esta opción le da al usuario de reportar cualquier duda o reporte de errores de la App, así los desarrolladores de la aplicación le pueden dar solución e implementarlo en próximas versión de la App.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Si en un Chat pones el signo de numeral # delante y después una palabra, esta se torna de color azul la palabra escrita. ✅ Ejemplo: #Zunzún Con numeral # solo al principio de una sola palabra.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Usted puede añadir estilo de fuente Markdown de letras a sus mensajes en Zunzún, usted puede personalizar sus mensajes en sus conversaciones con sus Amigos y Familiares en Zunzún. Tipo de estilo de fuente de Markdown.</p>
+          <p><strong>Negrita</strong> ✅ Ejemplo: *Hola* Con asterisco al principio y final de cada oración o palabra.</p>
+          <p><strong>Monoespaciada</strong> ✅ Ejemplo: 'Hola' Con coma superior al principio y al final de cada oración o palabra.</p>
+          <p><strong>Cursiva</strong> ✅ Ejemplo: _Hola_ Con guión bajo al principio y al final de cada oración o palabra.</p>
+        </div>
+        <div class="tip-card">
+          <h4>💡 Tips # 5️⃣</h4>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Que Zunzún tiene la opción de poner modo Oscuro y Claro como mucha App y Web. Esta opción es útil ya que muchos usuarios les gusta más la opción de Oscuro ya sea por ser más cómodo a la vista.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Si tocas en el botón de los Ajustes de la app aparecen todos los Ajustes y Opción de la app para modificar, según el usuario lo deseé implementar y Modificar a su gusto.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️Zunzún tiene la opción de su Bandeja de entrada como muchas app de correo electrónico convencional, esto facilita a los usuarios comunicarse e enviar correos a través de la app y recibir correos de otras app de correo electrónico.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️En los Ajustes está la opción de Personalizar, que es exacta o parecida a la que tiene Telegram, esto facilita que el usuario diseñe o personalice la app a su gusto.</p>
+          <p><strong>¿🅰🅱🅸🅰🆂 🆀🆄🅴?😉 ¿Sabías Qué?</strong></p>
+          <p>🔹️En los Ajustes de la app está la opción de Seguidores, igual o parecido a la que tiene otras app de mensajería instantánea como por ejemplo: Instagram, ahí los usuarios ven los Seguidos y Seguidores de él.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:1.5rem; color: var(--violeta-600); font-weight:600; font-size:0.8rem;">
+        Todos los derechos reservados 2026 ©️<br>
+        Copyright ©️ 2026 all the reserved by @Milkár<br>
+        Marca registrada Zunzún ®️©️<br>
+        Zunzún registered mark ®️©️
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEGAL ===== -->
+  <section id="legal">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="file-text"></i> Información Legal</h2>
+      </div>
+      
+      <div class="legal-content" id="acerca">
+        <h3>Acerca de</h3>
+        <p>Zunzún es una aplicación de mensajería instantánea desarrollada en Cuba, diseñada para conectar a las personas de manera rápida, segura y eficiente, adaptándose a las condiciones de conectividad del país.</p>
+      </div>
+
+      <div class="legal-content" id="terminos">
+        <h3>Términos y Condiciones</h3>
+        <p>Al utilizar www.zunzun.cu aceptas los siguientes términos y condiciones.</p>
+        <p>Si no estás de acuerdo con ellos, te pedimos que no uses la aplicación web.</p>
+        <p><strong>1. Objeto de la aplicación:</strong> www.zunzun.cu es una herramienta de divulgación de la app Zunzún que permite difundir y divulgar todo lo relacionado con la app.</p>
+        <p><strong>2. Uso gratuito:</strong> La aplicación se ofrece de forma gratuita. No existen licencias, suscripciones, ni pagos de ningún tipo. El desarrollador puede agregar funciones opcionales en el futuro sin afectar el uso básico actual.</p>
+        <p><strong>3. Responsabilidad del usuario:</strong> El usuario es el único responsable de la información que introduce en la aplicación, de mantener copias de seguridad y de la veracidad de los datos utilizados.</p>
+        <p><strong>4. Pérdida de datos:</strong> El desarrollador no se responsabiliza por pérdidas de datos derivadas de: borrado de la caché o del almacenamiento del navegador, daños en el dispositivo, reinstalación del sistema, uso de ventanas de incógnito o falta de copias de seguridad.</p>
+        <p><strong>5. Disponibilidad:</strong> La aplicación Web funciona localmente en el dispositivo. Su disponibilidad depende del navegador del usuario y no del desarrollador. No se garantiza un funcionamiento ininterrumpido ni la compatibilidad con todos los dispositivos del mercado.</p>
+        <p><strong>6. Modificaciones:</strong> El desarrollador puede actualizar estos términos en cualquier momento. Las modificaciones se reflejarán en esta misma sección con su fecha correspondiente. El uso continuado de la aplicación implica la aceptación de los términos vigentes.</p>
+        <p><strong>7. Legislación aplicable:</strong> Estos términos se interpretan conforme a las leyes vigentes en la República de Cuba.</p>
+        <p><strong>8. Prohibiciones:</strong> No está permitido: Usar la aplicación Web para actividades ilegales. Redistribuirla como producto propio sin mencionar al autor original. Modificarla para eliminar la mención de autoría. Venderla o sublicenciarla sin autorización del desarrollador.</p>
+        <p><strong>Contactar:</strong> Para consultas sobre los Términos y condiciones, contacta al desarrollador: Milkár Lixán Pupo Riverón - maniabon.76@gmail.com</p>
+        <p>📍 Última actualización de Zunzún Web Plana de sus Términos y Condiciones y su Política de Privacidad: 23 de Noviembre 2026</p>
+      </div>
+
+      <div class="legal-content" id="privacidad">
+        <h3>Política de Privacidad</h3>
+        <p>La privacidad de nuestros usuarios es nuestra prioridad principal.</p>
+        <p>En www.zunzun.cu la privacidad de nuestros usuarios es una prioridad. Esta política explica de forma clara qué datos se manejan y cómo se protegen.</p>
+        <p><strong>1. Datos que se recopilan:</strong> www.zunzun.cu no recopila ningún dato personal. No solicita nombre, correo electrónico, teléfono, ubicación, contactos, cámara, micrófono ni ninguna otra información del usuario.</p>
+        <p><strong>2. Dónde se guarda la información:</strong> Todos los datos de Zunzún Web Plana se guardan exclusivamente en la base de datos interna del navegador de tu dispositivo. Nunca sale de él. O sea no es compartido por tercero solo tú eres el único dueño de tu información.</p>
+        <p><strong>3. Uso de internet:</strong> La aplicación solo usa internet la primera vez que se abre, para descargar los recursos visuales (estilos, íconos y librerías de códigos de barras y QR), y para buscar actualizaciones de la propia aplicación. En ningún caso se envían datos del usuario.</p>
+        <p><strong>4. Cookies y rastreo:</strong> No se utilizan cookies, ni píxeles de seguimiento, ni herramientas de analítica. No se rastrea la actividad del usuario dentro ni fuera de la aplicación.</p>
+        <p><strong>5. Publicidad:</strong> La aplicación no muestra publicidad de ningún tipo y no comparte información con anunciantes.</p>
+        <p><strong>6. Terceros:</strong> No se comparten datos con terceros porque no se recopilan datos. Los únicos servicios externos que se cargan la primera vez son las librerías visuales TailwindCSS y Lucide Icons. Ninguna de ellas accede a la información de la aplicación.</p>
+        <p><strong>7. Seguridad:</strong> Como los datos permanecen en tu dispositivo, la seguridad depende de las medidas que tú mismo tomes (bloqueo de pantalla, respaldos periódicos, entre otras).</p>
+        <p><strong>8. Derechos del usuario:</strong> Puedes eliminar toda la información almacenada en cualquier momento desde Ajustes, pulsando "Borrar todos los datos". También puedes desinstalar la aplicación desde tu navegador.</p>
+        <p><strong>9. Legislación aplicable:</strong> Estas políticas se interpretan conforme a las leyes vigentes en la República de Cuba.</p>
+        <p><strong>10. Cambios en esta política:</strong> Cualquier cambio futuro en esta política se reflejará en esta misma sección con su fecha de actualización.</p>
+        <p><strong>Contactar:</strong> Para consultas sobre privacidad, contacta al desarrollador: Milkár Lixán Pupo Riverón - maniabon.76@gmail.com</p>
+        <p>📍 Última actualización de Zunzún Web Plana de sus Términos y Condiciones y su Política de Privacidad: 23 de Noviembre 2026</p>
+      </div>
+
+      <div class="legal-content" id="historial">
+        <h3>Historia de Cambios (Changelog)</h3>  
+        <div class="changelog-item">
+          <h4>v1.6.0</h4>
+          <p>⭐ Valoraciones con estrellas para puntuar la app.<br>📱 Código QR de descarga para escanear con el móvil.<br>📥 Contador de descargas que muestra 1000+.<br>📸 Galería de capturas de la app.<br>📈 Gráfico de crecimiento de usuarios por año.<br>🗺️ Mapa de usuarios por país.<br>🎠 Carrusel de imágenes automático.<br>📄 Guías descargables en PDF.<br>📊 Comparativa Zunzún vs WhatsApp vs Telegram.<br>🌍 Idiomas adicionales: Francés y Portugués.<br>🌙 Modo oscuro automático según la hora del día.<br>💬 Mensajes motivacionales al abrir la web.<br>🎨 Bolitas de color en el Historial de Cambios.</p>
+        </div>
+        <div class="changelog-item">
+          <h4>v1.5.0</h4>
+          <p>Video de fondo en el Hero principal.<br>Animaciones al scroll en tarjetas y secciones.<br>Botón flotante de Telegram.<br>Botón flotante de WhatsApp.<br>Banner de descarga del APK.<br>Contador de visitas en vivo.<br>Reloj en vivo de Cuba.<br>Frase del día rotativa.<br>Cursor personalizado con anillo violeta.<br>Partículas animadas de fondo.</p>
+        </div>
+        <div class="changelog-item">
+          <h4>v1.4.0</h4>
+          <p>Buscador interno con resultados en tiempo real.<br>Sistema Multi-idioma (Español / Inglés).<br>Sistema de Usuarios Registrados (localStorage).<br>Modo sin conexión mejorado con indicadores visuales.<br>Botones nuevos en el header: buscar, idioma, usuario.<br>Atajo de teclado Ctrl + K para abrir el buscador.<br>Panel lateral de usuario con registro y sesión.<br>Indicador de conexión offline/online automático.</p>
+        </div>
+        <div class="changelog-item">
+          <h4>v1.3.0</h4>
+          <p>Buscador interno, Multi-idioma, Usuarios registrados, Modo sin conexión mejorado.</p>
+        </div>
+        <div class="changelog-item">
+          <h4>v1.2.0</h4>
+          <p>Iconos SVG de Lucide, aniversario, formulario de contacto.</p>
+        </div>
+        <div class="changelog-item">
+          <h4>v1.1.0</h4>
+          <p>Sección Staff, logo, pantalla "Zunzún" en el slider.</p>
+        </div>
+        <div class="changelog-item">
+          <h4>v1.0.0</h4>
+          <p>Lanzamiento inicial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STAFF ===== -->
+  <section id="staff" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="users"></i> Equipo Staff de Desarrolladores</h2>
+        <p>Conoce al equipo detrás de Zunzún</p>
+        <div class="linea"></div>
+      </div>
+      <div class="staff-grid">
+        <div class="staff-card">
+          <div class="staff-avatar">
+            <img src="img/staff1.jpg" alt="Milkár Lixán Pupo Riverón" onerror="this.style.display='none'; this.parentElement.innerHTML='M';" />
+          </div>
+          <h3>Milkár Lixán Pupo Riverón</h3>
+          <p>Desarrollo Web (Esta web)</p>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar">
+            <img src="img/staff2.jpg" alt="Anthony Ruiz" onerror="this.style.display='none'; this.parentElement.innerHTML='A';" />
+          </div>
+          <h3>Anthony Ruiz</h3>
+          <p>Desarrollador Principal de la App</p>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar">
+            <img src="img/staff3.jpg" alt="Ardiel Victor" onerror="this.style.display='none'; this.parentElement.innerHTML='A';" />
+          </div>
+          <h3>Ardiel Victor</h3>
+          <p>Desarrollador Auxiliar</p>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar">
+            <img src="img/staff4.jpg" alt="Dariel Llanes" onerror="this.style.display='none'; this.parentElement.innerHTML='D';" />
+          </div>
+          <h3>Dariel Llanes</h3>
+          <p>Colaborador</p>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar">
+            <img src="img/staff5.jpg" alt="Disney" onerror="this.style.display='none'; this.parentElement.innerHTML='D';" />
+          </div>
+          <h3>Disney</h3>
+          <p>Desarrollador Web Interactiva</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOVEDADES ===== -->
+  <section id="novedades">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="newspaper"></i> Novedades sobre Zunzún</h2>
+        <p>Últimas noticias y actualizaciones de la app</p>
+        <div class="linea"></div>
+      </div>
+      <div class="novedades-grid">
+        <div class="novedad-card">
+          <span class="fecha">Diciembre 2026</span>
+          <h3>Nueva versión 1.6.0</h3>
+          <p>Hemos lanzado la versión 1.6.0 con mejoras en el rendimiento, corrección de errores y nuevas opciones de personalización. ¡Actualiza ahora desde Apklis o nuestro Canal de Telegram!</p>
+        </div>
+        <div class="novedad-card">
+          <span class="fecha">Noviembre 2026</span>
+          <h3>Grupo y Canal de WhatsApp</h3>
+          <p>Ahora puedes unirte a nuestra comunidad también por WhatsApp. Tenemos un Grupo para charlar y un Canal para recibir todas las notificaciones oficiales de Zunzún.</p>
+        </div>
+        <div class="novedad-card">
+          <span class="fecha">Octubre 2026</span>
+          <h3>Web Plana actualizada</h3>
+          <p>Hemos renovado nuestra Web Plana con un diseño más moderno, rápido y adaptado a todos los dispositivos. Ahora es más fácil que nunca estar al día con Zunzún.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GITHUB ===== -->
+  <section id="github" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="github-icon-svg"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          Nuestro GitHub
+        </h2>
+        <p>Explora nuestros proyectos y repositorios</p>
+      </div>
+      <div class="github-container">
+        <p>Visita nuestro perfil oficial en GitHub para ver el código fuente de Zunzún Web Plana y otros proyectos.</p>
+        <a href="https://github.com/maniabon76-gif" target="_blank" class="btn btn-github">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          Ver Perfil en GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto">
+    <div class="container">
+      <div class="titulo-seccion">
+        <h2><i data-lucide="mail"></i> Contacto</h2>
+        <p>Escríbenos, te responderemos lo antes posible</p>
+      </div>
+      <div class="contacto-grid">
+        <div class="contacto-info">
+          <h3>Estamos para ti</h3>
+          <p>¿Tienes dudas, sugerencias o quieres colaborar con Zunzún? Contáctanos por nuestras vías oficiales.</p>
+          
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="mail"></i></div>
+            <a href="mailto:maniabon.76@gmail.com">maniabon.76@gmail.com</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="send"></i></div>
+            <a href="https://t.me/zunzun_chat" target="_blank">Grupo de Telegram</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="radio"></i></div>
+            <a href="https://t.me/zunzun_canal" target="_blank">Canal de Telegram</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="message-circle"></i></div>
+            <a href="https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari?s=cl&p=a&iam=2" target="_blank">Grupo de WhatsApp</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="radio"></i></div>
+            <a href="https://chat.whatsapp.com/EvkV5Tq8OMyJez96K4JHJq" target="_blank">Canal de WhatsApp</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="bug"></i></div>
+            <a href="#" id="linkApklisContacto">Apklis.cu</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </div>
+            <a href="https://github.com/maniabon76-gif" target="_blank">GitHub</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="users"></i></div>
+            <a href="https://chat.todus.cu/61fc6d87c6864e4ab2fac51cd6540d13" target="_blank">Grupo de toDus</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono"><i data-lucide="radio"></i></div>
+            <a href="https://chat.todus.cu/@a0337bbd7e064199b235fa74005bd390" target="_blank">Canal de toDus</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-youtube"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </div>
+            <a href="https://www.youtube.com/@Zunz%C3%BAn_App" target="_blank">Canal de YouTube</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </div>
+            <a href="https://www.instagram.com/app_zunzun?igsh=MWdtcWJ3c3Y1cHNwdA==" target="_blank">Instagram</a>
+          </div>
+          <div class="contacto-dato">
+            <div class="icono">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </div>
+            <a href="#" target="_blank">X (Próximamente)</a>
+          </div>
+        </div>
+
+        <form id="formContacto" novalidate>
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.cu" required />
+          </div>
+          <div class="form-group">
+            <label for="asunto">Asunto</label>
+            <input type="text" id="asunto" name="asunto" placeholder="¿Sobre qué quieres hablar?" />
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+          </div>
+          <button type="submit" class="btn-enviar">Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Zunzún" onerror="this.style.display='none';" />
+      <span>Zunzún</span>
+    </div>
+    <p>Tu plataforma cubana para conectar y crecer.</p>
+    <p style="font-size: 0.8rem; color: var(--violeta-200); margin-bottom: 0.4rem;">www.zunzun.cu</p>
+    
+    <div class="footer-redes-titulo">Síguenos por Nuestras Redes Sociales</div>
+    
+    <div class="footer-redes">
+      <a href="https://t.me/zunzun_chat" target="_blank" title="Grupo Telegram"><i data-lucide="send"></i></a>
+      <a href="https://t.me/zunzun_canal" target="_blank" title="Canal Telegram"><i data-lucide="radio"></i></a>
+      <a href="https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari?s=cl&p=a&iam=2" target="_blank" title="Grupo WhatsApp"><i data-lucide="message-circle"></i></a>
+      <a href="https://chat.whatsapp.com/EvkV5Tq8OMyJez96K4JHJq" target="_blank" title="Canal WhatsApp"><i data-lucide="radio"></i></a>
+      <a href="https://www.youtube.com/@Zunz%C3%BAn_App" target="_blank" title="YouTube">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/app_zunzun?igsh=MWdtcWJ3c3Y1cHNwdA==" target="_blank" title="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      </a>
+      <a href="#" target="_blank" title="X (Próximamente)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+      </a>
+      <a href="#" id="linkApklisFooter" title="Apklis">
+        <i data-lucide="bug"></i>
+      </a>
+      <a href="https://github.com/maniabon76-gif" target="_blank" title="GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      </a>
+      <a href="https://chat.todus.cu/61fc6d87c6864e4ab2fac51cd6540d13" target="_blank" title="Grupo toDus">
+        <i data-lucide="users"></i>
+      </a>
+      <a href="https://chat.todus.cu/@a0337bbd7e064199b235fa74005bd390" target="_blank" title="Canal toDus">
+        <i data-lucide="radio"></i>
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      <p>© <span id="anio"></span> Zunzún · www.zunzun.cu · Todos los derechos reservados.</p>
+      <p>Desarrollo web por Milkár Lixán Pupo Riverón</p>
+      <div class="firma-digital">
+        Firma Digital: SHA-256 · ZUNZUN-DEV-MLK-2024
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BOTONES FLOTANTES ===== -->
+  <div class="float-buttons">
+    <button class="btn-float" id="btn-up" title="Subir"><i data-lucide="chevron-up"></i></button>
+    <button class="btn-float" id="btn-down" title="Bajar"><i data-lucide="chevron-down"></i></button>
+    <a href="https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari?s=cl&p=a&iam=2" target="_blank" class="btn-float float-whatsapp" title="Grupo de WhatsApp">
+      <i data-lucide="message-circle"></i>
+    </a>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    lucide.createIcons();
+
+    document.getElementById('anio').textContent = new Date().getFullYear();
+
+    // ---- Partículas visibles ----
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      const size = Math.random() * 12 + 4;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+      particle.style.animationDelay = Math.random() * 10 + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // ---- Menú hamburguesa ----
+    const menuToggle = document.getElementById('menuToggle');
+    const menuNav = document.getElementById('menuNav');
+    menuToggle.addEventListener('click', () => {
+      menuNav.classList.toggle('abierto');
+      lucide.createIcons();
+    });
+    menuNav.querySelectorAll('a').forEach(enlace => {
+      enlace.addEventListener('click', () => menuNav.classList.remove('abierto'));
+    });
+
+    // ---- Hora de Cuba ----
+    function updateCubaTime() {
+      const options = { timeZone: 'America/Havana', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      const formatter = new Intl.DateTimeFormat('es-CU', options);
+      document.getElementById('hora-cuba').innerHTML = `<i data-lucide="clock" style="width:14px;"></i> ${formatter.format(new Date())}`;
+      lucide.createIcons();
+    }
+    setInterval(updateCubaTime, 1000);
+    updateCubaTime();
+
+    // ---- Contador de visitas ----
+    let visitas = localStorage.getItem('zunzun_visitas');
+    if (!visitas) { visitas = 1; } else { visitas = parseInt(visitas) + 1; }
+    localStorage.setItem('zunzun_visitas', visitas);
+    document.getElementById('contador-visitas').textContent = visitas;
+
+    // ---- Botones Subir/Bajar ----
+    const btnUp = document.getElementById('btn-up');
+    const btnDown = document.getElementById('btn-down');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 200) { btnUp.classList.remove('hidden'); } else { btnUp.classList.add('hidden'); }
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) { btnDown.classList.add('hidden'); } else { btnDown.classList.remove('hidden'); }
+    });
+    btnUp.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    btnDown.addEventListener('click', () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+
+    // ---- Tema Oscuro/Claro ----
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeText = themeToggle.querySelector('.theme-text');
+    const sunIcon = themeToggle.querySelector('.icon-sun');
+    const moonIcon = themeToggle.querySelector('.icon-moon');
+
+    const horaActual = new Date().getHours();
+    if (horaActual >= 18 || horaActual < 6) {
+      document.body.classList.add('dark-mode');
+      themeText.textContent = 'Claro';
+      sunIcon.style.display = 'inline-block';
+      moonIcon.style.display = 'none';
+    } else if (localStorage.getItem('zunzun_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeText.textContent = 'Claro';
+      sunIcon.style.display = 'inline-block';
+      moonIcon.style.display = 'none';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('zunzun_theme', isDark ? 'dark' : 'light');
+      themeText.textContent = isDark ? 'Claro' : 'Oscuro';
+      sunIcon.style.display = isDark ? 'inline-block' : 'none';
+      moonIcon.style.display = isDark ? 'none' : 'inline-block';
+      lucide.createIcons();
+    });
+
+    // ---- Carrusel Hero ----
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    function goToSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      currentSlide = index;
+    }
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      goToSlide(currentSlide);
+    }, 5000);
+
+    // ---- FAQ Acordeón ----
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+
+    // ---- Frase del día ----
+    const frases = [
+      "La comunicación es la base de toda comunidad.",
+      "Conecta con el mundo desde Cuba.",
+      "Zunzún: rápido, seguro y cubano.",
+      "Únete a la comunidad Zunzún.",
+      "Hecho en Cuba, para el mundo."
+    ];
+    const fraseDia = document.getElementById('fraseDia');
+    if (fraseDia) {
+      fraseDia.innerHTML = `<i data-lucide="quote"></i> ${frases[Math.floor(Math.random() * frases.length)]} <i data-lucide="quote"></i>`;
+      lucide.createIcons();
+    }
+
+    // ---- Valoraciones con estrellas ----
+    const stars = document.querySelectorAll('.star');
+    const ratingText = document.getElementById('ratingText');
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const value = star.getAttribute('data-value');
+        stars.forEach(s => s.classList.remove('active'));
+        for (let i = 0; i < value; i++) {
+          stars[i].classList.add('active');
+        }
+        ratingText.textContent = `Has valorado con ${value} estrella${value > 1 ? 's' : ''}. ¡Gracias!`;
+        localStorage.setItem('zunzun_rating', value);
+      });
+    });
+    const savedRating = localStorage.getItem('zunzun_rating');
+    if (savedRating) {
+      for (let i = 0; i < savedRating; i++) {
+        stars[i].classList.add('active');
+      }
+      ratingText.textContent = `Has valorado con ${savedRating} estrella${savedRating > 1 ? 's' : ''}. ¡Gracias!`;
+    }
+
+    // ---- Contador de descargas ----
+    let downloadCount = localStorage.getItem('zunzun_downloads') || 1000;
+    document.getElementById('downloadCount').textContent = downloadCount;
+    document.getElementById('bannerDescarga').addEventListener('click', () => {
+      downloadCount++;
+      localStorage.setItem('zunzun_downloads', downloadCount);
+      document.getElementById('downloadCount').textContent = downloadCount;
+      alert('¡Gracias por descargar Zunzún! (Simulación)');
+    });
+
+    // ---- Buscador ----
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const searchData = [
+      { title: "Inicio", url: "#inicio" },
+      { title: "Características", url: "#caracteristicas" },
+      { title: "App", url: "#capturas" },
+      { title: "FAQ", url: "#faq" },
+      { title: "Tips", url: "#tips" },
+      { title: "Legal", url: "#legal" },
+      { title: "Contacto", url: "#contacto" },
+      { title: "Valoraciones", url: "#valoraciones" },
+      { title: "Descarga", url: "#descarga" },
+      { title: "Comparativa", url: "#comparativa" },
+      { title: "Crecimiento", url: "#crecimiento" },
+      { title: "Mapa", url: "#mapa" },
+      { title: "Guías", url: "#guias" },
+      { title: "Staff", url: "#staff" },
+      { title: "Novedades", url: "#novedades" },
+      { title: "GitHub", url: "#github" },
+      { title: "Desarrollador", url: "#desarrollador" }
+    ];
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+      searchResults.innerHTML = '';
+      if (query.length > 0) {
+        const filtered = searchData.filter(item => item.title.toLowerCase().includes(query));
+        filtered.forEach(item => {
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.textContent = item.title;
+          searchResults.appendChild(a);
+        });
+        searchResults.classList.add('active');
+      } else {
+        searchResults.classList.remove('active');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // ---- Panel de Usuario ----
+    const userToggle = document.getElementById('user-toggle');
+    const userPanel = document.getElementById('userPanel');
+    const closeUserPanel = document.getElementById('closeUserPanel');
+    const userForm = document.getElementById('userForm');
+    const userInfo = document.getElementById('userInfo');
+    const displayUserName = document.getElementById('displayUserName');
+    const btnRegister = document.getElementById('btnRegister');
+    const btnLogout = document.getElementById('btnLogout');
+
+    userToggle.addEventListener('click', () => { userPanel.classList.add('open'); });
+    closeUserPanel.addEventListener('click', () => { userPanel.classList.remove('open'); });
+
+    btnRegister.addEventListener('click', () => {
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      if (name && email) {
+        localStorage.setItem('zunzun_user', JSON.stringify({ name, email }));
+        userForm.style.display = 'none';
+        userInfo.style.display = 'block';
+        displayUserName.textContent = name;
+        alert('¡Registro exitoso!');
+      } else {
+        alert('Por favor, completa todos los campos.');
+      }
+    });
+    btnLogout.addEventListener('click', () => {
+      localStorage.removeItem('zunzun_user');
+      userForm.style.display = 'block';
+      userInfo.style.display = 'none';
+      document.getElementById('userName').value = '';
+      document.getElementById('userEmail').value = '';
+      alert('Sesión cerrada.');
+    });
+    const savedUser = localStorage.getItem('zunzun_user');
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      userForm.style.display = 'none';
+      userInfo.style.display = 'block';
+      displayUserName.textContent = user.name;
+    }
+
+    // ---- Indicador de conexión ----
+    const statusConexion = document.getElementById('status-conexion');
+    function updateConnectionStatus() {
+      if (navigator.onLine) {
+        statusConexion.classList.remove('offline');
+        statusConexion.classList.add('online');
+        statusConexion.title = 'En línea';
+      } else {
+        statusConexion.classList.remove('online');
+        statusConexion.classList.add('offline');
+        statusConexion.title = 'Sin conexión';
+      }
+    }
+    window.addEventListener('online', updateConnectionStatus);
+    window.addEventListener('offline', updateConnectionStatus);
+    updateConnectionStatus();
+
+    // ---- Formulario de Contacto ----
+    const form = document.getElementById('formContacto');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('¡Mensaje enviado con éxito! (Simulación)');
+      form.reset();
+    });
+
+    // ---- Idiomas ----
+    const translations = {
+      en: {
+        hero1_title: "Welcome to Zunzún",
+        hero1_desc: "Your Cuban platform to connect, share and grow. Simple, fast and made for you.",
+        hero2_title: "Instant Messaging",
+        hero2_desc: "Connect with friends and family in real time, no matter the distance.",
+        hero3_title: "Super Fast & Light",
+        hero3_desc: "Designed to work perfectly even with low bandwidth connections.",
+        hero4_title: "Guaranteed Security",
+        hero4_desc: "Your privacy is our priority. Your data is protected with the highest standards.",
+        hero5_title: "Made in Cuba for the World",
+        hero5_desc: "Join the Zunzún community. Connect, share and discover new ways to communicate.",
+        sobre_title: "About Zunzún",
+        sobre_p1: "Zunzún was born with the idea of creating a Cuban digital space, accessible to all. Our name honors the smallest and fastest bird in Cuba, a symbol of agility, freedom and natural beauty.",
+        sobre_p2: "We want to offer a platform that works with the resources available on our island: light, functional and with an exceptional user experience.",
+        sobre_li1: "Design adapted to Cuban reality",
+        sobre_li2: "Optimization for low bandwidth connections",
+        sobre_li3: "Modern and attractive interface in violet tones",
+        sobre_li4: "Committed to the privacy of our users",
+        feat_title: "Why choose Zunzún?",
+        feat_desc: "Designed thinking about the Cuban community",
+        feat1_title: "Fast & Light",
+        feat1_desc: "Optimized for slow connections. Fast loading even with low bandwidth.",
+        feat2_title: "Secure",
+        feat2_desc: "Your privacy is a priority. We protect your data with the highest standards.",
+        feat3_title: "100% adaptable",
+        feat3_desc: "Works perfectly on mobile, tablet and computer regardless of the device.",
+        feat4_title: "Made in Cuba",
+        feat4_desc: "Developed by and for Cubans, understanding our real needs.",
+        feat5_title: "Community",
+        feat5_desc: "Connect with people, share ideas and be part of a network that grows every day.",
+        feat6_title: "Modern design",
+        feat6_desc: "Clean, intuitive and pleasant interface so you enjoy every visit.",
+        compat_title: "Total Compatibility",
+        compat_desc: "Zunzún integrates with your favorite messaging apps",
+        compat_wa: "Share content from Zunzún directly in your WhatsApp chats.",
+        compat_tg: "Sync notifications and easily share links on Telegram.",
+        compat_email: "Send invitations and notifications directly to your email.",
+        gal_title: "This is Zunzún inside",
+        gal_desc: "Real screenshots of the app",
+        pub_title: "Discover more",
+        map_title: "Where is Zunzún used?",
+        map_desc: "Growing in Cuba and the world",
+        map_cu: "Cuba: Entire national territory",
+        map_es: "Spain: Cuban resident community",
+        map_us: "United States: Family and friends",
+        map_mx: "Mexico: Contact network",
+        map_ru: "Russia: Students and workers",
+        faq_title: "Frequently Asked Questions",
+        faq_desc: "We solve your doubts",
+        tips_title: "Tips to use Zunzún",
+        tips_desc: "Make the most of the application",
+        legal_title: "Legal Information",
+        contact_title: "Contact",
+        contact_desc: "Write to us, we will respond as soon as possible",
+        contact_sub: "We are here for you",
+        contact_p: "Do you have questions, suggestions or want to collaborate with Zunzún? Contact us through our official channels.",
+        form_name: "Full name *",
+        form_email: "Email *",
+        form_subject: "Subject",
+        form_msg: "Message *",
+        form_send: "Send message",
+        footer_desc: "Your Cuban platform to connect and grow."
+      },
+      fr: {
+        hero1_title: "Bienvenue sur Zunzún",
+        hero1_desc: "Votre plateforme cubaine pour vous connecter, partager et grandir. Simple, rapide et faite pour vous.",
+        hero2_title: "Messagerie Instantanée",
+        hero2_desc: "Connectez-vous avec vos amis et votre famille en temps réel, quelle que soit la distance.",
+        hero3_title: "Super Rapide et Léger",
+        hero3_desc: "Conçu pour fonctionner parfaitement même avec des connexions à faible bande passante.",
+        hero4_title: "Sécurité Garantie",
+        hero4_desc: "Votre vie privée est notre priorité. Vos données sont protégées selon les normes les plus élevées.",
+        hero5_title: "Fabriqué à Cuba pour le Monde",
+        hero5_desc: "Rejoignez la communauté Zunzún. Connectez-vous, partagez et découvrez de nouvelles façons de communiquer.",
+        sobre_title: "À propos de Zunzún",
+        sobre_p1: "Zunzún est né avec l'idée de créer un espace numérique cubain, accessible à tous. Notre nom rend hommage au plus petit et au plus rapide oiseau de Cuba, symbole d'agilité, de liberté et de beauté naturelle.",
+        sobre_p2: "Nous voulons offrir une plateforme qui fonctionne avec les ressources disponibles sur notre île : légère, fonctionnelle et avec une expérience utilisateur exceptionnelle.",
+        sobre_li1: "Design adapté à la réalité cubaine",
+        sobre_li2: "Optimisation pour les connexions à faible bande passante",
+        sobre_li3: "Interface moderne et attrayante dans des tons violets",
+        sobre_li4: "Engagés envers la confidentialité de nos utilisateurs",
+        feat_title: "Pourquoi choisir Zunzún ?",
+        feat_desc: "Conçu en pensant à la communauté cubaine",
+        feat1_title: "Rapide et Léger",
+        feat1_desc: "Optimisé pour les connexions lentes. Chargement rapide même avec peu de bande passante.",
+        feat2_title: "Sécurisé",
+        feat2_desc: "Votre vie privée est une priorité. Nous protégeons vos données selon les normes les plus élevées.",
+        feat3_title: "100% adaptable",
+        feat3_desc: "Fonctionne parfaitement sur mobile, tablette et ordinateur quel que soit l'appareil.",
+        feat4_title: "Fabriqué à Cuba",
+        feat4_desc: "Développé par et pour les Cubains, en comprenant nos besoins réels.",
+        feat5_title: "Communauté",
+        feat5_desc: "Connectez-vous avec des gens, partagez des idées et faites partie d'un réseau qui grandit chaque jour.",
+        feat6_title: "Design moderne",
+        feat6_desc: "Interface propre, intuitive et agréable pour que vous profitiez de chaque visite.",
+        compat_title: "Compatibilité Totale",
+        compat_desc: "Zunzún s'intègre à vos applications de messagerie préférées",
+        compat_wa: "Partagez le contenu de Zunzún directement dans vos chats WhatsApp.",
+        compat_tg: "Synchronisez les notifications et partagez facilement des liens sur Telegram.",
+        compat_email: "Envoyez des invitations et des notifications directement à votre e-mail.",
+        gal_title: "Voici Zunzún à l'intérieur",
+        gal_desc: "Captures d'écran réelles de l'application",
+        pub_title: "Découvrez plus",
+        map_title: "Où utilise-t-on Zunzún ?",
+        map_desc: "Grandir à Cuba et dans le monde",
+        map_cu: "Cuba : Tout le territoire national",
+        map_es: "Espagne : Communauté cubaine résidente",
+        map_us: "États-Unis : Famille et amis",
+        map_mx: "Mexique : Réseau de contacts",
+        map_ru: "Russie : Étudiants et travailleurs",
+        faq_title: "Questions Fréquentes",
+        faq_desc: "Nous résolvons vos doutes",
+        tips_title: "Conseils pour utiliser Zunzún",
+        tips_desc: "Tirez le meilleur parti de l'application",
+        legal_title: "Informations Légales",
+        contact_title: "Contact",
+        contact_desc: "Écrivez-nous, nous répondrons dès que possible",
+        contact_sub: "Nous sommes là pour vous",
+        contact_p: "Avez-vous des questions, des suggestions ou souhaitez-vous collaborer avec Zunzún ? Contactez-nous via nos canaux officiels.",
+        form_name: "Nom complet *",
+        form_email: "E-mail *",
+        form_subject: "Sujet",
+        form_msg: "Message *",
+        form_send: "Envoyer le message",
+        footer_desc: "Votre plateforme cubaine pour vous connecter et grandir."
+      },
+      pt: {
+        hero1_title: "Bem-vindo ao Zunzún",
+        hero1_desc: "Sua plataforma cubana para conectar, compartilhar e crescer. Simples, rápida e feita para você.",
+        hero2_title: "Mensagens Instantâneas",
+        hero2_desc: "Conecte-se com amigos e familiares em tempo real, não importa a distância.",
+        hero3_title: "Super Rápido e Leve",
+        hero3_desc: "Projetado para funcionar perfeitamente mesmo com conexões de baixa largura de banda.",
+        hero4_title: "Segurança Garantida",
+        hero4_desc: "Sua privacidade é nossa prioridade. Seus dados são protegidos com os mais altos padrões.",
+        hero5_title: "Feito em Cuba para o Mundo",
+        hero5_desc: "Junte-se à comunidade Zunzún. Conecte-se, compartilhe e descubra novas formas de se comunicar.",
+        sobre_title: "Sobre o Zunzún",
+        sobre_p1: "Zunzún nasceu com a ideia de criar um espaço digital cubano, acessível a todos. Nosso nome homenageia o pássaro menor e mais rápido de Cuba, símbolo de agilidade, liberdade e beleza natural.",
+        sobre_p2: "Queremos oferecer uma plataforma que funcione com os recursos disponíveis em nossa ilha: leve, funcional e com uma experiência de usuário excepcional.",
+        sobre_li1: "Design adaptado à realidade cubana",
+        sobre_li2: "Otimização para conexões de baixa largura de banda",
+        sobre_li3: "Interface moderna e atraente em tons de violeta",
+        sobre_li4: "Comprometidos com a privacidade de nossos usuários",
+        feat_title: "Por que escolher Zunzún?",
+        feat_desc: "Projetado pensando na comunidade cubana",
+        feat1_title: "Rápido e Leve",
+        feat1_desc: "Otimizado para conexões lentas. Carregamento rápido mesmo com pouca largura de banda.",
+        feat2_title: "Seguro",
+        feat2_desc: "Sua privacidade é prioridade. Protegemos seus dados com os mais altos padrões.",
+        feat3_title: "100% adaptável",
+        feat3_desc: "Funciona perfeitamente em celular, tablet e computador, independentemente do dispositivo.",
+        feat4_title: "Feito em Cuba",
+        feat4_desc: "Desenvolvido por e para cubanos, entendendo nossas necessidades reais.",
+        feat5_title: "Comunidade",
+        feat5_desc: "Conecte-se com pessoas, compartilhe ideias e faça parte de uma rede que cresce a cada dia.",
+        feat6_title: "Design moderno",
+        feat6_desc: "Interface limpa, intuitiva e agradável para que você aproveite cada visita.",
+        compat_title: "Compatibilidade Total",
+        compat_desc: "Zunzún se integra aos seus aplicativos de mensagens favoritos",
+        compat_wa: "Compartilhe conteúdo do Zunzún diretamente nos seus chats do WhatsApp.",
+        compat_tg: "Sincronize notificações e compartilhe links facilmente no Telegram.",
+        compat_email: "Envie convites e notificações diretamente para o seu e-mail.",
+        gal_title: "É assim que Zunzún é por dentro",
+        gal_desc: "Capturas de tela reais do aplicativo",
+        pub_title: "Descubra mais",
+        map_title: "Onde o Zunzún é usado?",
+        map_desc: "Crescendo em Cuba e no mundo",
+        map_cu: "Cuba: Todo o território nacional",
+        map_es: "Espanha: Comunidade cubana residente",
+        map_us: "Estados Unidos: Família e amigos",
+        map_mx: "México: Rede de contatos",
+        map_ru: "Rússia: Estudantes e trabalhadores",
+        faq_title: "Perguntas Frequentes",
+        faq_desc: "Resolvemos suas dúvidas",
+        tips_title: "Dicas para usar o Zunzún",
+        tips_desc: "Aproveite ao máximo o aplicativo",
+        legal_title: "Informações Legais",
+        contact_title: "Contato",
+        contact_desc: "Escreva para nós, responderemos o mais breve possível",
+        contact_sub: "Estamos aqui para você",
+        contact_p: "Tem dúvidas, sugestões ou quer colaborar com o Zunzún? Contate-nos através dos nossos canais oficiais.",
+        form_name: "Nome completo *",
+        form_email: "E-mail *",
+        form_subject: "Assunto",
+        form_msg: "Mensagem *",
+        form_send: "Enviar mensagem",
+        footer_desc: "Sua plataforma cubana para conectar e crescer."
+      }
+    };
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      const lang = e.target.value;
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (lang === 'es') {
+          if (key === 'hero1_title') el.textContent = 'Bienvenido a Zunzún';
+          if (key === 'hero1_desc') el.textContent = 'Tu plataforma cubana para conectar, compartir y crecer. Simple, rápida y hecha para ti.';
+          if (key === 'sobre_title') el.innerHTML = 'Sobre Zunzún';
+          if (key === 'sobre_p1') el.innerHTML = '<strong>Zunzún</strong> nace con la idea de crear un espacio digital cubano, accesible para todos. Nuestro nombre honra al ave más pequeña y veloz de Cuba, símbolo de agilidad, libertad y belleza natural.';
+          if (key === 'sobre_p2') el.innerHTML = 'Queremos ofrecer una plataforma que funcione con los recursos disponibles en nuestra isla: ligera, funcional y con una experiencia de usuario excepcional.';
+          if (key === 'sobre_li1') el.textContent = 'Diseño adaptado a la realidad cubana';
+          if (key === 'sobre_li2') el.textContent = 'Optimización para conexiones de bajo ancho de banda';
+          if (key === 'sobre_li3') el.textContent = 'Interfaz moderna y atractiva en tonos violeta';
+          if (key === 'sobre_li4') el.textContent = 'Comprometidos con la privacidad de nuestros usuarios';
+          if(key === 'hero1_title') location.reload(); 
+        } else {
+          if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
