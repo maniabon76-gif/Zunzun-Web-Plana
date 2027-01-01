@@ -1,96 +1,79 @@
+<div align="center">
 
-# 🌐 Zunzún Web Plana
+# 🐦 ZunZún
 
-**La app cubana de mensajería instantánea a través del correo electrónico** 📧💜
+### Tu plataforma cubana para conectar, compartir y crecer
 
-### Rápido · Seguro · Moderno
+[![Web](https://img.shields.io/badge/🌐_Web-ZunZún-6a1b9a?style=for-the-badge)](https://www.zunzun.cu)
+[![GitHub](https://img.shields.io/badge/GitHub-maniabon76--gif-181717?style=for-the-badge&logo=github)](https://github.com/maniabon76-gif)
+[![Telegram](https://img.shields.io/badge/Telegram-Grupo-0088cc?style=for-the-badge&logo=telegram)](https://t.me/zunzun_chat)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Canal-25D366?style=for-the-badge&logo=whatsapp)](https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari?s=cl&p=a&iam=2)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
----
-
-## 📌 Versión actual
-
-**Versión 1.6.0** — Última actualización: 5 de diciembre 2026
-
----
-
-## 🆕 Novedades de la Versión 1.6.0
-
-- ⭐ Valoraciones con estrellas para puntuar la app
-- 📱 Código QR de descarga
-- 📥 Contador de descargas
-- 📸 Galería de capturas
-- 📈 Gráfico de crecimiento
-- 🗺️ Mapa de usuarios por país
-- 🎠 Carrusel de imágenes automático
-- 📄 Guías descargables en PDF
-- 📊 Comparativa Zunzún vs WhatsApp vs Telegram
-- 🌍 Idiomas: Español, Inglés, Francés, Portugués
-- 🌙 Modo oscuro automático
-- 💬 Mensajes motivacionales
-- 🎨 Bolitas de color en el Historial
+</div>
 
 ---
 
-## ✨ Características
+## ✨ Sobre ZunZún
 
-- 📰 **Novedades** — Actualizaciones de Zunzún
-- 📸 **Capturas** — Galería de la app
-- 💬 **Tips** — Consejos útiles
-- ❓ **FAQ** — 25 preguntas frecuentes
-- 📚 **Guías** — Descargables en PDF
-- 🔗 **Redes** — Telegram, WhatsApp, toDus, YouTube, Instagram, GitHub, Apklis
-- ℹ️ **Acerca de** — Información de Zunzún
-- 📜 **Historial** — Registro de versiones
-- 🎬 **Staff** — Equipo de desarrollo
-- 📋 **Términos y Condiciones**
-- 🔒 **Política de Privacidad**
-- 📧 **Contacto**
-- 🌙 **Modo Claro / Oscuro**
-- 📱 **PWA** (instalable como app)
-- 🔄 **Actualización automática** vía Service Worker
+**ZunZún** es una aplicación de mensajería instantánea desarrollada en Cuba que funciona a través del correo electrónico (Nauta o Gmail). Ligera, rápida y segura, adaptada a las condiciones de conectividad de la isla.
+
+Esta **Web Plana (Landing Page)** es la puerta de entrada oficial a la aplicación: reúne información, guías, capturas, descargas, soporte y todos los canales oficiales de la comunidad.
 
 ---
 
-## 🔗 Enlaces Oficiales
+## 🧩 Secciones de la Web Plana
 
-- 🌐 **Web:** [www.zunzun.cu](https://www.zunzun.cu)
-- 📧 **Correo:** maniabon.76@gmail.com
-- 🫂 **Grupo WhatsApp:** [chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari](https://chat.whatsapp.com/Fbiq3BgHsZu5zt7YqE2ari)
-- 📢 **Canal WhatsApp:** [chat.whatsapp.com/EvkV5Tq8OMyJez96K4JHJq](https://chat.whatsapp.com/EvkV5Tq8OMyJez96K4JHJq)
-- 🫂 **Grupo Telegram:** [t.me/zunzun_chat](https://t.me/zunzun_chat)
-- 📢 **Canal Telegram:** [t.me/zunzun_canal](https://t.me/zunzun_canal)
-- 🐙 **GitHub:** [github.com/maniabon76-gif](https://github.com/maniabon76-gif)
+| Sección | Descripción |
+|---|---|
+| 🎠 **Hero Slider** | 7 slides con presentación de ZunZún y accesos rápidos a Telegram |
+| 💬 **Frase del día** | Frases rotativas de la comunidad con comillas |
+| 🕐 **Hora en Cuba** | Reloj en vivo con bandera cubana 🇨🇺 |
+| 📖 **Sobre ZunZún** | Origen, misión y valores del proyecto |
+| 📱 **Sobre la App ZunZún** | Descripción de la aplicación y sus funciones |
+| ⚙️ **Instalar en 3 pasos** | Guía rápida para empezar a usar la app |
+| ⭐ **¿Por qué elegir ZunZún?** | Características principales de la aplicación |
+| 🛡️ **Seguridad** | Encriptación, privacidad y buenas prácticas |
+| 🔐 **Consejos de Seguridad** | Recomendaciones para proteger tu cuenta |
+| 🖼️ **Capturas** | Galería con las pantallas principales de la app |
+| 📢 **Publicidad** | Carrusel de anuncios y promociones |
+| 🎬 **Video** | Presentación de ZunZún en video |
+| 📊 **Crecimiento de Usuarios** | Gráfico de crecimiento 2023–2026 |
+| 🌍 **¿Dónde se usa ZunZún?** | Países y comunidades que ya conectan con ZunZún |
+| 📥 **Descarga** | Código QR + botón de descarga del APK en Apklis |
+| ⚖️ **Comparativa** | Tabla ZunZún vs WhatsApp vs Telegram |
+| ❓ **FAQ** | 24 preguntas frecuentes con respuestas completas |
+| 💡 **Tips ZunZúnChatero** | 5 grupos de consejos prácticos para la app |
+| 📜 **Legal** | Términos y Condiciones + Política de Privacidad |
+| 🕑 **Changelog** | Historial de cambios desde v1.0.0 hasta v1.8.0 |
+| 👥 **Staff** | Equipo desarrollador y colaboradores |
+| 👨‍💻 **Sobre el Desarrollador** | Perfiles de Milkár y Anthony Ruiz |
+| 📰 **Novedades** | Últimas noticias y actualizaciones |
+| 📚 **Guías de uso** | Guías paso a paso para usar la app |
+| 📄 **Documentos PDF** | Guía de Usuario, Manual de Seguridad, Términos y Privacidad |
+| 🐙 **Nuestro GitHub** | Perfil oficial y código fuente del proyecto |
+| ⭐ **Valora ZunZún** | Sistema de valoración con estrellas |
+| ☎️ **Contacto** | Todas las vías oficiales de contacto |
+| 📤 **Comparte ZunZún** | Botones para compartir en WhatsApp, Telegram o copiar enlace |
+| 🔗 **Footer** | Redes sociales oficiales y firma digital |
 
 ---
 
-## 👨‍💻 Desarrollador
+## 🚀 Tecnologías usadas
 
-**Milkár Lixán Pupo Riverón**
+- **HTML5** semántico y accesible
+- **CSS3** con variables, dark mode, animaciones y gradientes
+- **JavaScript vanilla** (sin frameworks ni dependencias pesadas)
+- **Font Awesome 6.4** para iconografía
+- **PWA** (manifest + service worker) para instalación y offline
+- **SEO / Open Graph** para compartir con vista previa
 
-- 📧 Correo: maniabon.76@gmail.com
-- 🐙 GitHub: [@maniabon76-gif](https://github.com/maniabon76-gif)
-- 🇨🇺 Hecho en Cuba con ❤️ para la comunidad cubana
+Todo en **un solo archivo `index.html`**, pensado para cargar rápido incluso con conexiones lentas.
 
 ---
 
-## 📜 Licencia
+## 🌐 Cómo usarlo
 
-**Todos los derechos reservados © 2026 Milkár Lixán Pupo Riverón.**
-
-Este proyecto y todo su contenido están protegidos por las leyes de derechos de autor de la República de Cuba.
-
-**No está permitido:**
-- ❌ Copiar, reproducir o distribuir total o parcialmente este proyecto
-- ❌ Modificar, adaptar o crear obras derivadas sin autorización
-- ❌ Redistribuir como producto propio
-
-**Sí está permitido:**
-- ✅ Ver el código con fines educativos
-- ✅ Consultar el proyecto en su sitio oficial
-
-**Marca registrada:** Zunzún ®️©️
-
-📧 **maniabon.76@gmail.com**
-
-# Zunzun-Web-Plana
-Zunzún Web Plana es la Web Oficial de la app Zunzún, Y Zunzún es una App de Chat de mensajería instantánea a través del correo electrónico. 💜
+### Opción 1 — Abrir localmente
+```bash
+git clone https://github.com/maniabon76-gif/zunzun-web.git
