@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maniabon76-gif.github.io/zunzun-web/sitemap.xml
