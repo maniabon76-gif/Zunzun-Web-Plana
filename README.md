@@ -195,13 +195,13 @@
 
 ## 🙏 Agradecimientos
 
-¡Gracias a todos los ZunZúnChateros que hacen posible este proyecto! 💙
+¡Gracias a todos los ZunZúnChateros que hacen posible este proyecto! 💜
 
 **#ZunZúnVive #ZunZúnChaterosLuchando #ZunZúnAppCubana100%**
 
 **#SiempreZunZún #VamosPorMás**
 
-**ZunZún 💙 — Rápido, Seguro y Moderno**  
+**ZunZún 💜 — Rápido, Seguro y Moderno**  
 **Hecho con ❤️ en Cuba, para el mundo** 🇨🇺
 
 ---
