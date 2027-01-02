@@ -195,9 +195,9 @@
 
 ## 🙏 Agradecimientos
 
-¡Gracias a todos los ZunZúneros que hacen posible este proyecto! 💙
+¡Gracias a todos los ZunZúnChateros que hacen posible este proyecto! 💙
 
-**#ZunZúnVive #ZunZúnerosLuchando #ZunZúnAppCubana100%**
+**#ZunZúnVive #ZunZúnChaterosLuchando #ZunZúnAppCubana100%**
 
 **#SiempreZunZún #VamosPorMás**
 
